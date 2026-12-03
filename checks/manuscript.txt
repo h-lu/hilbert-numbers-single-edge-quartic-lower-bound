@@ -1,0 +1,7 @@
+Contour orientation, the cotangent at v=3 and both residue phase derivative tests agree.
+Chord, Hessian and vertical-slice identities agree for m=2,4,6,8. The m=2 tip factor is exact.
+The lower and upper branches have energy derivatives +1/sqrt(g^2-4h) and -1/sqrt(g^2-4h), respectively.
+Direct block dimensions and phase sums recover every admissible choice in degrees 12 through 128.
+Degree 12: (n,q)=(2,12) gives 25. Degree 28: (18,28) gives 369 and (23,61) gives 1173.
+The leading coefficient is f(1/5) = 57/20000.
+The degree gap on the equilibrium graph is (m-1)^2 for both upper bounds.

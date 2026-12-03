@@ -1,0 +1,788 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=158mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,flafter}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A quartic lower bound for nested hyperbolic limit cycles from a single polynomial edge},
+ pdfauthor={Haibo Lu},pdfsubject={Planar polynomial vector fields and hyperbolic limit cycles}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Hnest}{H_{\mathrm{nest}}}
+\newcommand{\eps}{\varepsilon}
+\linespread{1.075}
+\raggedbottom
+
+\title[A quartic bound for nested limit cycles]{A quartic lower bound for nested hyperbolic\\
+limit cycles from a single polynomial edge}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology, Shanghai, China}
+\email{luhaibo1985@gmail.com}
+\date{3 December 2026}
+\subjclass[2020]{34C07, 34C05, 37C27}
+\keywords{Nested limit cycles, polynomial vector field, period annulus, first return map, residue}
+
+\begin{document}
+\begin{abstract}
+For every integer \(D\ge12\) we construct planar polynomial fields \(X_0,Z\) with
+rational coefficients such that, for every sufficiently small \(\eps>0\),
+\(X_0+\eps Z\) has total degree exactly \(D\) and at least \(N(D)\) hyperbolic
+limit cycles in one nest. Here \(N(D)=(57/20000)D^4+O(D^3)\), with 25 cycles
+guaranteed in degree 12 and 1173 in degree 28. Each selected cycle encloses
+the same single equilibrium. The only other equilibria are two exterior saddles.
+The cycles bifurcate from one lens-shaped period annulus of \(X_0\).
+The weight \(-y\) reduces a boundary integral to the polynomial lower edge
+because the straight upper edge lies on \(y=0\). As an auxiliary parameter
+varies, a common reference integral and separate degree bounds on the speed
+coefficients allow this edge integral to reproduce the sign changes of a complex
+residue. We set the energy proportional to the parameter. A \(C^1\) estimate
+then carries the simple zeros to the first-order displacement on positive-energy
+ovals. Each zero continues to a hyperbolic fixed point of the perturbed first
+return map.
+\end{abstract}
+\maketitle
+
+\section{The number and arrangement of limit cycles}\label{sec:main}
+
+The second part of Hilbert's sixteenth problem concerns both the number of limit
+cycles of a planar polynomial differential equation and their relative positions
+\cite[Problem~16]{hilbert}. For a real field \(X=(P,Q)\) let
+\(\deg X=\max(\deg P,\deg Q)\), using total degrees. The Hilbert number \(H(D)\)
+is the supremum of the number of isolated periodic orbits over all such fields of
+degree at most \(D\). A \emph{nest} is a family of cycles whose bounded interiors
+are strictly ordered by inclusion. Write \(\Hnest(D)\) for the supremum, in the
+same class of fields, of the size of one nest of hyperbolic limit cycles. A cycle
+is hyperbolic if its transverse return multiplier has modulus different from one.
+Thus \(H(D)\ge\Hnest(D)\). We obtain a quartic lower bound for \(\Hnest(D)\) by
+perturbing a single period annulus, an open annulus filled by periodic orbits.
+
+For the total count, a construction can gain cycles by reproducing a configuration
+near several centers. Christopher and Lloyd used this idea to obtain order
+\(D^2\log D\) for \(D=2^k-1\) \cite[Theorem~3.4]{christopher}. Monotonicity of
+\(H\) and the bounded ratios of successive degrees give the same order of lower
+bound for all large \(D\). Itenberg and Shustin's gluing construction gives
+\(H(D)\ge\tfrac12D^2\log_2 D-CD^2\log_2\log_2 D\) for \(D\ge3\), with an absolute \(C>0\)
+\cite[Theorem~2.1]{itenberg}. For near-Hamiltonian fields Han and Li obtained
+a lower bound of \(\tfrac12D^2\log_2 D-O_k(D^2)\) along \(D=2^i(k+1)-1\)
+for fixed \(k\ge1\), and proved \(\liminf_{D\to\infty} H(D)/(D^2\log_2 D)\ge\tfrac12\)
+over all degrees \cite[Theorems~1.1 and~1.3, respectively]{hanli}. Qin and Sun use one perturbation
+across a grid of period annuli to obtain a lower bound of order
+\(D^2(\log D)^2\) \cite[Theorem~1.1 and Corollary~1.2]{qinsun}.
+Liu, Qin and Sun prove \(H(D)\ge(D/343)^{2.221004}\) for \(D\ge343\)
+\cite[Corollary~1.2]{liu}. In their construction each cycle makes one turn
+in a thin annulus about the same Jordan polycycle
+\cite[Proposition~6.3 and the proof of Proposition~7.2(3)]{liu}.
+Since the cycles are disjoint, we infer that they form a nest.
+
+A nest can also arise by bifurcation at one focus or from one family of regular
+ovals. Otrokov constructed \(\tfrac12D^2+O(D)\) nested limit cycles near a
+simple focus for \(D\ge6\) \cite[\S3, Theorem~4]{otrokov}. For a real polynomial
+Hamiltonian of degree \(D+1\) with \(D^2\) distinct complex critical points and
+distinct critical values, Ilyashenko showed how to prescribe \((D+2)(D-1)/2\)
+regular ovals, each enclosing just one real center. Given any tolerance, one
+polynomial perturbation of degree at most \(D\) produces a limit cycle within
+that distance of each chosen oval
+\cite[Corollary~2]{ilyashenko}. The~ovals may all surround the same center.
+De Maesschalck and Torregrosa constructed at least \((D-1)^2/2\) isolated
+cycles in one nest about a unique singular point for odd \(D\ge3\)
+\cite[Theorem~1]{dmt}.
+
+Lu, Ni and Wu obtained a cubic lower bound for a hyperbolic nest bifurcating
+from circles by separating complex roots according to scale
+\cite[Theorem~1 and \S2]{cubic}. Their two-edge construction gives a single-nest
+lower bound with leading term \(D^4/8{,}128{,}512\) for fields of exact degree
+\(D\ge78\) \cite[Theorem~1.1 and (1.2)]{twoedge}. On \(y=x^m\), the monomial
+\(x^a y^b\) restricts to \(x^{a+mb}\). This degree gain allows one polynomial
+of degree at most \(3m\) to prescribe two independent traces of degree at most
+\(m^2\) on \(y=x^m\) and \(y=x^m+1\). The two edges of the sheared rectangle
+carry the straight and parabolic parts of a contour integral
+\cite[\S2, (2.3) and Lemma~2.1]{twoedge}. The present single-edge construction
+grew out of this two-edge trace interpolation.
+
+Lundberg also exploits the arguments of complex
+roots to produce sign changes at controlled degree. On a circular annulus a
+Poisson integral evaluates a harmonic polynomial at one moving pole. For the
+quartic construction a Blaschke product makes the argument of \(1-a\) oscillate,
+where \(a\) is the unique zero of a pencil in the unit disk. A weighted angular
+mean reads the value there, and a polynomial shear realizes the signs on ovals
+\cite[Example~2, Lemmas~3--6 and \S3]{lundberg}.
+
+Lundberg's field has degree at most \(12m\) and at least \(m^4\) nested
+hyperbolic cycles around its only equilibrium, for every \(m\ge2\)
+\cite[Theorem~1]{lundberg}. This gives the single-nest coefficient \(12^{-4}\).
+The coefficient \(57/20000\) in Theorem~\ref{th:main} is about \(59.1\) times
+as large. Our field has one equilibrium inside every selected cycle and two
+saddles outside the nest.
+
+For an integer \(D\ge12\), put \(C=2\lfloor D/2\rfloor-2\). For
+\(1\le k\le\lfloor C/10\rfloor\) set
+\begin{equation}\label{eq:count}
+ \begin{gathered}
+ n_k=kC-7k^2-1,\qquad q_k=n_k+4k(2k+1)-2-\max(0,k-2),\\
+ N(D)=\max_k\,\frac{n_k(2q_k+3-n_k)}{2}.
+ \end{gathered}
+\end{equation}
+
+\begin{theorem}\label{th:main}
+For every integer \(D\ge12\) there are \(X_0,Z\in\Q[x,y]^2\) and \(\eps_0>0\)
+such that, for every real \(0<\eps<\eps_0\), the field \(X_0+\eps Z\) has degree
+exactly \(D\) and at least \(N(D)\) distinct hyperbolic limit cycles in one nest.
+As \(\eps\downarrow0\), the selected cycles tend to distinct regular ovals of one
+period annulus of \(X_0\). Each selected cycle encloses exactly one equilibrium,
+the same for them all. The only other equilibria in the plane are two saddles
+outside the outermost selected cycle. Moreover,
+\begin{equation}\label{eq:leading}
+ N(D)=\frac{57}{20000}D^4+O(D^3),\qquad
+ \liminf_{D\to\infty}\frac{\Hnest(D)}{D^4}\ge\frac{57}{20000}.
+\end{equation}
+\end{theorem}
+
+For \(D=12\) the bound is 25. In degree 28 the two admissible choices in
+\eqref{eq:count} give 369 and 1173, so a single field realizes at least 1173
+cycles in one nest.
+
+\subsection*{Proof ideas}
+Consider a positively oriented simple contour \(\mathcal C\) containing a single
+pole \(z=re^{\ii\theta}\ne0\) in its interior. For an integer \(q\ge1\), the residue
+formula gives
+\[
+ \Imag\oint_{\mathcal C}\frac{w^q}{w-z}\,\dd w=2\pi r^q\cos(q\theta).
+\]
+A short angular sweep can therefore produce many sign changes. Several enclosed
+poles could cancel one another's contributions. We separate the root scales of
+a polynomial pencil so that a different root is active in each input window.
+On two passages it sweeps through a sector on the left while all the other
+roots stay in the right half-plane. Thus each window contributes the zeros
+of one residue (Section~\ref{sec:poles}).
+
+Our contour in the auxiliary complex plane is the cubic curve
+\begin{equation}\label{eq:contour}
+ W(x)=(x^2-1)(1/4+\ii Kx),\qquad -1\le x\le1,\quad K>0.
+\end{equation}
+Both endpoints map to the origin, where the branches meet with slopes \(\pm4K\).
+The curve widens to the left, with greatest vertical span at \(\Real w=-1/6\)
+and a rounded end at \(-1/4\). We call this shape a \emph{teardrop}. Its interior
+contains a left-pointing sector near the tip, so it can isolate the active root
+at each scale. This bounded contour defines the moment even when the integrand
+grows at infinity. In the physical plane a polynomial graph and its chord
+bound the lens containing the periodic ovals (Figure~\ref{fig:geometry}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.95\textwidth]{figures/geometry.pdf}
+\caption{Left, the solid curve is \eqref{eq:contour}, with its tip at the origin.
+The shape in the coordinates \((4\Real w,\Imag w/K)\) is independent of \(K\)
+(\(K=208\) for \(q=12\)). The dashed line is the imaginary axis oriented upwards.
+Right, the physical plane for \(m=2\).
+The arrow on the lower boundary \(y=x^2-1\) shows the direction of integration.
+The thin curves are the
+unperturbed energy ovals \((x^2-1)y-y^2=h\) for \(h=1/25,3/25\). The dot marks
+the center, the crosses mark the saddles, and the dotted segment is the return section.}
+\label{fig:geometry}
+\end{figure}
+
+The first obstacle is to read this moment on the lower edge of the lens.
+High powers of \(w\) can make the imaginary-axis integral diverge. Subtracting
+the integrand at zero input preserves the active residue and makes the integral
+converge. Closing the imaginary axis on the left encloses the same pole as
+\(W\), so the imaginary part of the regularized integral equals the contour
+moment. Truncating and weighting the axis gives an approximation
+\(I_M(t)-I_M(0)\) with one reference for all windows (Section~\ref{sec:reference}).
+Along the lower edge, \(w=\ii Mx\) parametrizes this finite segment.
+The weight \(-y\) vanishes on the straight chord, so a single trace suffices.
+
+The second obstacle is the degree cost of substituting the energy for the input.
+In the pencil \(F-tG_1\) we arrange \(\deg F>\deg G_1\). The three coefficients
+of \(|F-tG_1|^2\) then have successively lower degree bounds in the order
+\(1,t,t^2\). Section~\ref{sec:lift} lifts each trace to the plane at its own
+degree bound while keeping the speed positive everywhere. The lens boundary has
+energy zero and runs through saddles. Section~\ref{sec:oval} estimates the first variation
+on the moving ovals of energy \(h=\sigma t>0\), including its derivative in
+\(t\). This \(C^1\) control preserves each simple zero. The displacement of the
+actual first return, divided by \(\eps\), extends smoothly to the first variation
+at \(\eps=0\) (Section~\ref{sec:return}). Each zero therefore gives a hyperbolic cycle, with one perturbation
+and one threshold for all the selected intervals.
+
+\section{Isolating a moving pole}\label{sec:poles}
+
+For the moment let \(q\ge n\ge2\) and \(s\ge1\) be integers. Set
+\(a=1/[1024(q+1)]\), \(\gamma=(1+\ii a)/(1-\ii a)=c+\ii b\) and
+\(K=16(q+1)\). In particular \(b>0\) and \(|\gamma|=1\). With
+\(\alpha_i=\tau^{n+1-i}\), \(0<\tau<1\), define
+\begin{equation}\label{eq:pencil}
+ \begin{gathered}
+ A(w)=\prod_{i=1}^n(w-4\alpha_i),\qquad B(w)=\prod_{i=1}^n(w-\alpha_i),\\
+ F=(1-w)^sB,\qquad G_1=\bar\gamma A,\qquad P(w,t)=F(w)-tG_1(w).
+ \end{gathered}
+\end{equation}
+The degrees of \(F,G_1\) are \(d=n+s,n\), respectively. Orient the contour
+\eqref{eq:contour} by increasing \(x\) and define its moment
+\begin{equation}\label{eq:moment}
+ J(t)=\Imag\oint_W \frac{c_* w^q}{P(w,t)}\,\dd w,\qquad c_*=-\bar\gamma(1-\ii).
+\end{equation}
+Writing \(u=\Real W,\ z=\Imag W\) gives \(u=(x^2-1)/4,\ z=4Kxu\).
+For \(u<0\) the ratio \(z/(4Ku)\) recovers \(x\), so the only repeated point is
+\(W(-1)=W(1)=0\). Eliminating \(x\) shows that the interior is
+\(-1/4<u<0,\ z^2<16K^2u^2(1+4u)\). Its signed area is
+\(\tfrac12\int_{-1}^1 4K u^2\,\dd x=2K/15>0\), so the contour is positively oriented.
+
+\begin{proposition}\label{prop:poles}
+For one sufficiently small rational \(\tau>0\) there are
+\(n(2q+3-n)/2\) disjoint closed intervals in \(4^{-n}<t<1\).
+On each, the teardrop and the open left half-plane contain the same single
+simple root of \(P\). There are no roots on either boundary.
+The endpoint values of \(J\) have opposite signs, and \(J'\) has constant strict sign.
+\end{proposition}
+\begin{proof}
+For \(1\le j\le n\), parametrize window \(j\) by \(1/t=\xi=4^{n-j}v\), \(1<v<4\). Then
+\(P=-\bar\gamma t\,\mathcal P\) with \(\mathcal P=A-\gamma\xi(1-w)^s B\).
+At scale \(\alpha_i\) substitute \(w=\alpha_i U\) and divide \(\mathcal P\) by
+\(\alpha_i^i\prod_{h>i}\alpha_h\). Each smaller radius enters as \(\alpha_h/\alpha_i=\tau^{i-h}\)
+and each larger one as \(\alpha_i/\alpha_h=\tau^{h-i}\). The resulting polynomial
+extends to \(\tau=0\), where it becomes
+\[
+ (-4)^{n-i}U^{i-1}\big[(U-4)-\gamma v_i(U-1)\big],\qquad v_i=4^{i-j}v.
+\]
+Its nonzero root \(U(v_i)\) is simple. Direct multiplication gives
+\begin{equation}\label{eq:angle}
+ U(z)=\frac{4-\gamma z}{1-\gamma z},\qquad
+ |1-\gamma z|^2U(z)=(z-1)(z-4)+5z(1-c)+3\ii bz.
+\end{equation}
+For \(i\ne j\) we have \(v_i<1\) or \(v_i>4\), hence \(\Real U(v_i)>0\).
+At \(i=j\), the angle \(\theta(v)=\arg U(v)\in(0,\pi)\) satisfies
+\[
+ \cot\theta(v)=\frac{v+4/v-5c}{3b},\qquad
+ -\cot\theta(3)=\frac{1-14a^2}{9a}>\frac1{18a}.
+\]
+The angle increases on \((1,2)\) and decreases on \((2,4)\). At 1 and 4
+it is less than \(\pi/2\). Put \(\eta=\pi/[16(q+1)]\).
+The bound at \(v=3\) gives \(\theta(3)>\pi-\eta\), since \(\cot\eta<1/(18a)\).
+Thus \([\pi/2+\eta,\pi-\eta]\) has two compact inverse images, one in \((1,2)\)
+and one in \((3,4)\). We call them the two passages.
+
+On both passages the implicit function theorem continues the scaled roots to
+\(U_i(v,\tau)\to U(v_i)\) in \(C^1(v)\). Simplicity and compactness give this
+convergence uniformly by a finite cover, with the local branches agreeing by
+uniqueness. Their moduli are bounded above and away from zero, so the \(n\)
+roots \(\alpha_iU_i\) occupy disjoint annuli for small \(\tau\).
+The remaining roots are visible on the original scale. At \(\tau=0\) the pencil is
+\(w^n[(1-w)^s-\bar\gamma t]\). Its \(s\) nonzero roots \(1-(\bar\gamma t)^{1/s}e^{2\pi\ii h/s}\),
+\(0\le h<s\), are simple. Their real parts are at least \(1-t_+^{1/s}>0\),
+where \(t_+<1\) is the largest input on the two passages over all windows. They continue in the right half-plane and together
+with the small roots exhaust degree \(d\). On the active scale \(i=j\) we have
+\(|\Imag U(v)/\Real U(v)|\le\cot\eta<K\). Its continued root \(w_j\) satisfies
+\(-1/16<\Real w_j<0\) and \(|\Imag w_j/\Real w_j|<2K\) for small \(\tau\).
+The interior inequality for \(W\) puts \(w_j\) strictly inside.
+
+We now count zeros of the real part of the enclosed residue. Put \(\ell=q-j+1\)
+and \(\omega_j=(-4)^{j-n}\alpha_j^\ell/\prod_{i>j}\alpha_i\).
+For fixed \(\tau\), this factor is constant on window \(j\) with sign
+\((-1)^{n-j}\). Since \(c_*/P_w=(1-\ii)\xi/\mathcal P_w\), differentiation of
+the scaled pencil in \(U\) at its simple limiting root gives the normalized residue
+\[
+ \frac{c_*w_j^q}{\omega_j P_w(w_j,t)}
+ \ \longrightarrow\ (1-\ii)\xi\,\frac{U(v)^\ell}{1-\gamma v}
+ \quad\text{in } C^1(v).
+\]
+By residues the real part on the left equals \(J(t)/(2\pi\omega_j)\).
+The factor \(\xi=4^{n-j}v\) is positive, so the phase of the limit is
+\(\psi=\ell\theta+\beta-\pi/4\), where \(\beta=-\arg(1-\gamma v)\in(0,\pi)\).
+Writing \(\Delta_h=|h-\gamma v|^2\), we obtain
+\begin{equation}\label{eq:phase}
+ \psi'=b\big[(\ell+1)/\Delta_1-4\ell/\Delta_4\big].
+\end{equation}
+On the first passage \(\Delta_4-4\Delta_1=3(4-v^2)>0\). On the second, \(v>3\)
+and \(c>1/2\) give \(\Delta_4-2\Delta_1=14-4cv-v^2<5-12c<0\). Since \(\ell\ge1\), the phase is strictly
+increasing on the first and strictly decreasing on the second.
+
+On the first passage \(|\beta-\theta|=|\arg(4-\gamma v)|\le b\).
+On the second, \(cv-1>1\) gives \(|\pi-\beta|\le4b\).
+Compare the phase endpoints with those of \((\ell+1)\theta-\pi/4\) and
+\(\ell\theta+\pi-\pi/4\), respectively, at \(\theta=\pi/2,\pi\).
+The error is at most \((q+1)\eta+4b<\pi/4\), the distance of each comparison
+endpoint from the nearest zero of the cosine. For an integer \(h\ge1\), the interval
+\((h/2,h)\) contains \(\lceil h/2\rceil\) points of \(\mathbb Z+3/4\).
+The two passages therefore give \(\lceil(\ell+1)/2\rceil+\lceil\ell/2\rceil
+=q-j+2\) simple zeros of the real part of the limiting residue. Figure~\ref{fig:phase}
+shows the first degree in the theorem.
+
+If \(a_0(v)>0\) denotes the limiting modulus, then
+\((a_0\cos\psi)'=-a_0\psi'\sin\psi\ne0\) at a zero.
+Isolate each simple zero of the limiting
+real part in a disjoint closed interval with opposite endpoint signs and derivative
+bounded away from zero. The \(C^1\) convergence preserves these margins for one
+rational \(\tau>0\) in all windows. Changing from \(v\) to \(t\) preserves simplicity.
+Summing \(q-j+2\) over the disjoint windows gives the assertion.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.93\textwidth]{figures/phase.pdf}
+\caption{The phase \(\psi\) of the normalized limiting residue for \(n=2,\ q=12\). Each panel follows
+increasing \(v\), using the angle \(\theta\) as coordinate. Half-integer crossings
+are marked by filled circles in window 1 and open circles in window 2.
+Window 1 contributes \(7+6\) crossings, window 2 contributes \(6+6\).}
+\label{fig:phase}
+\end{figure}
+
+\section{One reference integral for all windows}\label{sec:reference}
+
+Let \(T\) be the union of the intervals in Proposition~\ref{prop:poles}.
+Fix \(\mu>0\) below all the endpoint magnitudes \(|J|\) and the infima
+of \(|J'|\) on the respective intervals. We use the maximum of the value and
+derivative suprema as the \(C^1(T)\) norm. On \(T\) the only pole in the left
+half-plane is the one enclosed by \(W\). The fixed reference \(w^q/F\) is
+holomorphic there and on the imaginary axis, since every root of \(F\) is
+positive. Subtracting it preserves the residue. Under the degree bound below,
+the integral of the difference on the closing semicircle tends to zero.
+
+\begin{lemma}\label{lem:reference}
+Suppose \(q\le n+2s-2\). There are an integer \(M>0\) and a rational number
+\(b_M\) with the following property. Set \(\chi(x)=1-x^2\) and
+\begin{equation}\label{eq:edge}
+ \begin{aligned}
+ f(x,t)&=P(\ii Mx,t)=f_0(x)+t f_1(x),\\
+ B_M(x,t)&=\Imag\!\left[c_*\,\ii M(\ii Mx)^q\overline{f(x,t)}\right],\qquad
+ I_M(t)=\int_{-1}^1\chi(x)\frac{B_M(x,t)}{|f(x,t)|^2}\,\dd x .
+ \end{aligned}
+\end{equation}
+Then \(\|I_M-4b_M/3-J\|_{C^1(T)}<3\mu/8\).
+\end{lemma}
+\begin{proof}
+The difference and the input derivative of the two rational functions satisfy
+\begin{equation}\label{eq:subtract}
+ \frac{w^q}{P}-\frac{w^q}{F}=\frac{t w^qG_1}{FP},\qquad
+ \partial_t\frac{w^q}{P}=\frac{w^qG_1}{P^2}.
+\end{equation}
+Both right-hand sides are \(O(|w|^{q+n-2d})=O(|w|^{-2})\) at infinity,
+uniformly on \(T\), since \(F,P\) have the same fixed nonzero leading coefficient.
+Close the axis, oriented upwards, by a left semicircle. The residue theorem
+identifies \(J(t)\) with the imaginary part of the integral of
+\(c_*(w^q/P-w^q/F)\,\dd w\) along the whole axis. With \(w=\ii u\), the
+integrand and its input derivative are bounded by \(A_0/(1+u^2)\) for some
+\(A_0\), by decay and compactness away from the poles. Cutting off \(|u|>M\)
+costs at most \(2A_0/M\). Multiplying by \(1-u^2/M^2\) on the remaining segment
+costs at most another \(2A_0/M\), for values and derivatives alike. Thus
+\[
+ \|I_M(\cdot)-I_M(0)-J\|_{C^1(T)}\le4A_0/M.
+\]
+Choose \(M>16A_0/\mu\), then choose \(b_M\in\Q\) so that
+\(|4b_M/3-I_M(0)|<\mu/8\). The reference \(I_M(0)\) is a finite-segment
+integral, independent of the window. Since \(\int_{-1}^1\chi=4/3\), subtracting
+\(b_M\) from the physical density supplies precisely the required shift.
+\end{proof}
+
+For the original differential, absolute integrability at infinity would require
+\(q\le d-2=n+s-2\). Subtraction raises the admissible order to \(n+2s-2\).
+Only the decay proof uses \(FP\) in \eqref{eq:subtract}. The speed on the edge
+need only approximate \(|f|^2\). Its coefficients of
+\(1,t,t^2\) have degrees in \(x\) at most \(2d,d+n,2n\).
+The numerator \(B_M\) is affine in \(t\), with bounds \(q+d,q+n\).
+These unequal degrees make it possible to pay for the energy substitution
+one coefficient at a time.
+Since \(\tau\in\Q\), \(M\) is an integer and \(\gamma,c_*\in\Q(\ii)\),
+both \(|f|^2\) and \(B_M\) belong to \(\Q[x,t]\).
+
+\section{Lifting the edge data to a positive polynomial speed}\label{sec:lift}
+
+Fix a feasible \(k\) in \eqref{eq:count} and abbreviate \(n=n_k,\ q=q_k\).
+The edge will be a short arc of the graph \(Y=G(x)=(1+\lambda x)^m\).
+The integers that determine its physical degree are
+\begin{equation}\label{eq:budget}
+ m=2k,\qquad E=m+1,\qquad r=C-3m,\qquad s=mE,\qquad d=n+s .
+\end{equation}
+Here \(r\) is even and \(r\ge2m\), since \(C\ge10k\).
+Also \(n\ge3k^2-1\ge2\), and \(n\le q\le n+2s-2\).
+Before subtracting \(\max(0,k-2)\) in \(q_k\), the number of available forcing
+nodes minus the number required is \(3-k\). After the correction there are two
+spare nodes for \(k=1\) and one for every \(k\ge2\). Omitting the highest node
+will control the degree of the equilibrium equation.
+Substituting an energy of degree \(E\) in \(t^i\) costs \(iE\) spatial degrees.
+Write \(r_i=r+(2-i)E\). The entries below bound the degrees of the speed coefficients.
+\begin{equation}\label{eq:graded}
+\begin{array}{lccc}
+  & 1 & t & t^2\\
+ \text{Degree on the edge }(J_i) & 2d & d+n & 2n\\
+ \text{Spatial degree of the lifted coefficient} & r_0 & r_1-1 & r_2\\
+ \text{Spatial degree after energy substitution} & r+2E & r+2E-1 & r+2E
+\end{array}
+\end{equation}
+Since \(2n+2=mr-m^2/2\) and \(s=mE\), we have \(L_i:=mr_i-m^2/2=J_i+2\).
+Both triples \(r_i,L_i\) are arithmetic progressions. Their midpoint identities
+allow the diagonal terms to control the error in the mixed term.
+
+\begin{proposition}\label{prop:lift}
+Put \(p=r+3E-2\). For rational \(0<\lambda,\rho\le1\) there are real
+polynomials with rational coefficients
+\[
+ S^\flat=S_0^\flat+tS_1^\flat+t^2S_2^\flat,\qquad
+ V^\flat=V_0^\flat+tV_1^\flat
+\]
+in \(x,Y,t\) such that \(S^\flat>0\) for all \(x,Y,t\in\R\).
+The spatial degrees of the three speed coefficients are at most
+\(r_0,r_1-1,r_2\), and the top forms of the two diagonal coefficients are
+positive definite of degrees \(r_0,r_2\). The forcing coefficients have degrees
+at most \(p,p-E\), and \(V_0^\flat\) contains no \(Y^p\) term. On \(Y=G(x)\)
+for \(|x|\le1\) the errors \(S^\flat-|f|^2,\ V^\flat-B_M\) are respectively
+\(O(\lambda^2+\rho), O(\lambda)\), uniformly in \(C^1(T)\) with respect to \(t\).
+\end{proposition}
+\begin{proof}
+Write \(z=1+\lambda x\). The restrictions to \(Y=z^m\) of polynomials of
+spatial degree at most \(p'\) are spanned by powers with exponents in
+\[
+ \mathcal E(p')=\{a+mh\,\mid\,0\le a<m,\ h\ge0,\ a+h\le p',\ a,h\in\mathbb Z\}.
+\]
+Indeed, replacing \(z^m\) by \(Y\) reduces the spatial degree, and the remaining
+exponents are distinct. Counting them at each \(a\) gives
+\(|\mathcal E(p')|=m(p'+1)-m(m-1)/2\) for \(p'\ge m-1\). A power \(z^{a+mh}\) with \(a<m\) lifts back to
+\(z^aY^h\). We denote this linear operation by a superscript \(\flat\).
+
+First construct a nonnegative quadratic form on the entire graph. For each
+\(i=0,1,2\) use \(p'=r_i-1\). In the block of \(\mathcal E(p')\) beginning at \(mh\),
+keep the longest prefix of even length, then add the final exponent \(mp'\) once
+after all blocks. The full block lengths are \(\min(m,p'-h+1)\).
+The odd lengths \(1,3,\ldots,m-1\) each discard one exponent, hence the retained
+list \(e_0<\cdots<e_{L_i}\) has \(L_i+1\) elements. It starts at zero,
+alternates parity and ends at \(m(r_i-1)\), also when \(r_i\) is odd.
+
+For the two diagonal lists define
+\begin{equation}\label{eq:barrier}
+ B_i(z)=L_i!\sum_{\nu=0}^{L_i}
+        \frac{z^{e_\nu}}{\prod_{\nu'\ne\nu}(e_\nu-e_{\nu'})},\qquad i=0,2 .
+\end{equation}
+The weights without \(L_i!\) extract the leading coefficient of the Lagrange
+interpolant on the exponent nodes. Applied to falling factorials of degrees
+\(0,\ldots,L_i\), they give \(B_i(z)=(z-1)^{L_i}+O((z-1)^{L_i+1})\).
+Since \(L_i\) is even, the coefficients alternate starting with a positive sign.
+Descartes' rule of signs exhausts the positive zeros at 1. For \(z<0\) all terms
+are positive by parity. Thus \(B_i>0\) on \(\R\setminus\{1\}\).
+
+On the first \(L_i\) nodes let \(A_{ij}\) match the Taylor coefficients of
+\((z-1)^j\) at 1 through order \(L_i-1\), \(0\le j\le J_i\).
+The matrix \(\binom{e_\nu}{h}\) is invertible, since these row polynomials
+have degrees \(h=0,\ldots,L_i-1\) and nonzero leading coefficients.
+The error \(D_{ij}=A_{ij}-(z-1)^j\) vanishes to order at least \(L_i\)
+and has degree strictly below \(m(r_i-1)\). The ratios
+\begin{equation}\label{eq:mixed}
+ \frac{|D_{0j}|}{B_0},\qquad
+ \frac{|D_{1j}|}{\sqrt{B_0B_2}},\qquad
+ \frac{|D_{2j}|}{B_2}
+\end{equation}
+are bounded wherever defined on the real axis. For the middle ratio, the
+vanishing order of the denominator at 1 is \((L_0+L_2)/2=L_1\), and its
+growth exponent at infinity is \(m(r_1-1)\).
+
+Write \(|uf_0+vf_1|^2=Q_0u^2+Q_1uv+Q_2v^2\) with real variables \(u,v\).
+Replace each \(x^j\) in \(Q_i\) by \(\lambda^{-j}A_{ij}^\flat\).
+Define \(U\) by adding to this lifted form the two terms
+\[
+ C'\big(\lambda^{-J_0}B_0^\flat u^2+\lambda^{-J_2}B_2^\flat v^2\big).
+\]
+One integer \(C'>0\), independent of \(\lambda,\rho\), makes
+\(U\ge |uf_0+vf_1|^2\) on the whole graph for every \(u,v\).
+Indeed \(\lambda^{-j}\le\lambda^{-J_i}\), and
+\(2J_1=J_0+J_2\) allows the mixed error in \eqref{eq:mixed} to be absorbed by
+the two squares using \(2|ab|\le a^2+b^2\). On \(|x|\le1\), each coefficient
+error is \(O(\lambda^{L_i-J_i})=O(\lambda^2)\), including the added terms.
+The coefficients of \(U\) have spatial degrees at most \(r_i-1\).
+
+To extend positivity away from the graph, let \(R=1+x^2+Y^2\) and add to \(U\)
+\begin{equation}\label{eq:positive}
+ \rho\big(R^{r_0/2}u^2+R^{r_2/2}v^2\big)+C_1(Y-G)^2(u^2+v^2).
+\end{equation}
+For \(w=\max(1,|x|,|Y|)\), the degree bounds and \(2r_1=r_0+r_2\) give
+\[
+ |U|\le C'' w^{-1}\big(w^{r_0}u^2+w^{r_2}v^2\big).
+\]
+For \(w>2+2C''/\rho\) the radial terms dominate. On the remaining box,
+normalize \(u^2+v^2=1\), and bound \(|\partial_Y U|\) by \(B'\) along all
+segments from \(Y\) to \(G(x)\) over this box. The graph inequality gives
+\(U\ge-B'|Y-G|\). An integer \(C_1\ge1+(B')^2/(2\rho)\) now gives a lower
+bound \(\rho/2\) by completing the square. Set \((u,v)=(1,t)\) to obtain
+\(S^\flat\). On the graph the term containing \(C_1\) vanishes identically.
+For \(|x|\le1\) we have \(|G(x)|\le2^m\), so the radial terms and their
+\(t\)-derivatives are \(O(\rho)\) on \(T\). Adding the interpolation error
+gives the \(C^1(T)\) bound \(O(\lambda^2+\rho)\) with a constant independent
+of \(x,\lambda,\rho\) on this arc.
+Since \(2m\le r_2\), each diagonal top form is \(\rho(x^2+Y^2)^{r_i/2}\),
+with an additional \(C_1\lambda^{2m}x^{2m}\) in block 2 if \(r_2=2m\).
+This proves the speed assertions.
+
+Finally, the constant and linear coefficients of \(B_M\) have degree bounds
+\(h_0=q+d,\ h_1=q+n\). Give them spatial budgets \(p_0=p,\ p_1=p-E\).
+Equation \eqref{eq:count} gives
+\[
+ |\mathcal E(p_i)|-(h_i+1)=3-k+\max(0,k-2)\ge1\qquad(i=0,1).
+\]
+Use the first \(h_i+1\) nodes to match the Taylor coefficients through order
+\(h_i\) at \(z=1\) of the target in \(x=(z-1)/\lambda\). The right-hand side
+of this system is \(O(\lambda^{-h_i})\) and the matrix is independent of
+\(\lambda\). After \(z=1+\lambda x\), each unmatched power \(x^l\) has coefficient
+\(O(\lambda^{l-h_i})\), \(l>h_i\). Lifting gives the asserted approximation
+on the graph. Omitting the largest node \(mp\) excludes \(Y^p\) from
+\(V_0^\flat\). All interpolation matrices and all coefficients are rational.
+\end{proof}
+
+\section{The integral on a moving oval}\label{sec:oval}
+
+Take \(0<\lambda\le1/(128m)\). Let \(L(x)\) be the affine function joining
+\((-1,G(-1))\) to \((1,G(1))\) and put
+\begin{equation}\label{eq:lens}
+ b_\lambda=\binom m2\lambda^2,\qquad g=(G-L)/b_\lambda,\qquad H(x,y)=g(x)y-y^2.
+\end{equation}
+The lens \(\Omega=\{(x,y)\mid -1<x<1,\ g(x)<y<0\}\) lies between the graph of \(g\)
+and its chord. The affine change \(Y=L(x)+b_\lambda y\) sends its bottom to \(Y=G(x)\).
+Write \(S_*,V_*\) for \(S^\flat,V^\flat\) of Proposition~\ref{prop:lift}
+after this substitution, with \(t\) still independent.
+This change preserves total degrees, strict positivity and definiteness of the
+diagonal top forms.
+
+The binomial expansion after subtracting the chord gives
+\(g=x^2-1+O_{C^2[-1,1]}(\lambda)\). Since \(m=2k\) is even,
+\(g''(x)=2(1+\lambda x)^{m-2}\ge0\) on the whole line, so \(g'\) is strictly increasing.
+Since \(g(\pm1)=0\), Rolle's theorem gives a unique zero \(x_c\in(-1,1)\)
+of \(g'\), with \(g''(x_c)>0\). We have \(g<0\) between its zeros and \(g>0\) outside.
+Since \(\nabla H=(g'y,g-2y)\), its critical points are \((\pm1,0)\) and
+\(p_c=(x_c,g(x_c)/2)\). At the endpoints the Hessian determinant is
+\(-g'(\pm1)^2<0\). At \(p_c\) the Hessian is diagonal with two negative
+entries, and \(h_c=H(p_c)=g(x_c)^2/4\).
+
+For \(0<h<h_c\), let \(a_h<b_h\) be the two roots of \(-g=2\sqrt h\).
+The two graphs
+\[
+ y_\pm(x,h)=\tfrac12\big(g(x)\pm\sqrt{g(x)^2-4h}\big),\qquad a_h\le x\le b_h,
+\]
+join on a regular level to form a Jordan oval \(\Gamma_h\).
+Its interior is \(\Omega_h=\Omega\cap\{H>h\}\). These disks shrink strictly
+with increasing \(h\). The ovals fill the punctured lens, and \(H_y>0\)
+on the open lower branch. The field \(S(H_y,-H_x)\) with any positive speed
+\(S\) traverses them counterclockwise. Each crosses the section
+\(\Sigma=\{x=x_c,\ g(x_c)<y<g(x_c)/2\}\) once per turn, with \(\dot x>0\).
+The right panel of Figure~\ref{fig:geometry} shows this section for \(m=2\).
+
+The boundary has energy zero. To retain the input on the boundary, first treat
+\(h,t\) as independent and define
+\[
+ K_*(x,y,t)=(-y)(V_*/S_*-b_M),\qquad
+ \Phi(h,t)=\oint_{\Gamma_h}K_*\,\dd x,\qquad
+ \Phi(0,t)=\oint_{\partial\Omega}K_*\,\dd x .
+\]
+The top contributes zero. Along the bottom, oriented from left to right, we
+have \(Y=G(x)\) and \(-g(x)=\chi(x)+O(\lambda)\).
+The fixed segment in \eqref{eq:edge} contains no pole for \(t\in T\), so
+\(|f|\) has a positive lower bound there. Proposition~\ref{prop:lift} and
+Lemma~\ref{lem:reference} give
+\[
+ \|\Phi(0,\cdot)-(I_M-4b_M/3)\|_{C^1(T)}=O(\lambda+\rho).
+\]
+The constant may depend on the already fixed \(M,b_M\).
+Take rational \(\lambda,\rho\) small enough to make this error \(<\mu/8\),
+with \((-g)''\le-1\) on \([-1,1]\), and fix the extension \eqref{eq:positive}.
+
+\begin{lemma}\label{lem:motion}
+As \(\sigma\downarrow0\), the function \(t\mapsto\Phi(\sigma t,t)\) converges
+to \(\Phi(0,t)\) in \(C^1(T)\).
+\end{lemma}
+\begin{proof}
+Green's formula gives \(\Phi(h,t)=-\iint_{\Omega_h}F_*\,\dd x\,\dd y\), where
+\(F_*=\partial_y K_*\), also at zero with \(\Omega_0=\Omega\).
+The omitted area tends to zero as \(h\downarrow0\). The functions \(F_*\) and
+\(\partial_t F_*\) are bounded on \(\overline{\Omega}\times T\), so the values
+and partial \(t\)-derivatives converge uniformly. The total derivative also
+contains the motion of the oval. Changing variables from \(y\) to \(H\) on
+each branch gives the slice
+\[
+ \Phi_h(h,t)=\int_{a_h}^{b_h}
+ \frac{F_*(x,y_+,t)+F_*(x,y_-,t)}{\sqrt{g(x)^2-4h}}\,\dd x.
+\]
+Indeed, integrating this slice in energy from \(h\) to \(h_c\) gives
+\(-\Phi(h,t)\). The endpoints are simple roots of \(-g-2\sqrt h\).
+Dividing \(g^2-4h\) by \((x-a_h)(b_h-x)\) therefore gives a positive
+continuous function up to both endpoints, locally uniformly in regular \(h\).
+The substitution \(x=\tfrac12(a_h+b_h)+\tfrac12(b_h-a_h)\sin u\) cancels the square-root
+endpoint factors. The slice is jointly continuous in \((h,t)\) for \(0<h<h_c\)
+and \(t\in T\), justifying differentiation in \(h\). The area formula with
+\(\partial_t F_*\) gives joint continuity of \(\Phi_t\) there as well.
+
+On \([a_h,b_h]\), concavity gives
+\(-g-2\sqrt h\ge(x-a_h)(b_h-x)/2\) by subtracting the parabola on the
+right, and \(-g+2\sqrt h\ge4\sqrt h\). Since the integral of
+\([(x-a_h)(b_h-x)]^{-1/2}\) is \(\pi\), it follows that
+\begin{equation}\label{eq:dh}
+ |\Phi_h(h,t)|\le \sqrt2\,\pi h^{-1/4}\|F_*\|_\infty .
+\end{equation}
+The chain rule adds \(\sigma\Phi_h(\sigma t,t)\) to \(\Phi_t(\sigma t,t)\).
+The extra term is \(O(\sigma^{3/4}(\min T)^{-1/4})\), which tends uniformly
+to zero because \(\min T>0\).
+\end{proof}
+
+Choose one rational \(\sigma>0\) with \(\sigma\max T<h_c\) so that the error
+of Lemma~\ref{lem:motion} is \(<\mu/4\). The function \(h\mapsto\Phi(h,h/\sigma)\)
+then has opposite endpoint signs and derivative of constant strict sign on each
+component of \(\sigma T\). In the energy variable the slope is \(1/\sigma\)
+times the slope of \(t\mapsto\Phi(\sigma t,t)\).
+
+\section{One perturbation at the prescribed degree}\label{sec:return}
+
+All inputs can now be replaced by the energy. Write
+\[
+ S=S_*(x,y,H/\sigma),\qquad \widehat V=V_*(x,y,H/\sigma),\qquad
+ D_0=r+3E-1=2\lfloor D/2\rfloor,\qquad p=D_0-1.
+\]
+The choice of a vertical perturbation makes the equilibria accessible on one
+graph. With \(\eta_0\in\{-1,1\}\) and small rational \(\delta,\kappa\) to be
+chosen, take
+\begin{equation}\label{eq:field}
+ \begin{aligned}
+ X_\eps&=(S H_y,\,-S H_x+\eps R_\kappa),\\
+ R_\kappa&=\eta_0(-y)(\widehat V-b_M S+\delta x y^{p-1})+\kappa H_y x^{a_D},
+ \qquad a_D=D-(E-1).
+ \end{aligned}
+\end{equation}
+For even \(D\) set \(\kappa=0\). For odd \(D\), the last term supplies one
+more degree and vanishes on the graph \(H_y=0\).
+
+\subsection*{Exact spatial degree}
+The highest term of \(H\) is \((\lambda^m/b_\lambda)x^my\), hence
+\(\deg H=E\) and \(\deg H_x=\deg H_y=E-1\).
+After the input substitution the degree-\((r+2E)\) part of \(S\) is the sum
+of the positive definite constant-block top form and the quadratic-block top
+form times the square of the top form of \(H/\sigma\). The mixed block has
+degree at most \(r+2E-1\). Thus \(\deg S=r+2E\), and Proposition~\ref{prop:lift}
+gives \(S>0\) throughout the plane. Both drift components have degree exactly \(D_0\).
+The bounds \(p,p-E\) give \(\deg\widehat V\le p\), and
+\(\deg S\le p\), so the first term of \(R_\kappa\) has degree at most
+\(D_0\). For even \(D\), the first component of \(X_\eps\) has degree \(D\).
+For odd \(D\) and \(\kappa\ne0\), only \(\eps\kappa H_y x^{a_D}\) reaches \(D\)
+for every \(\eps>0\).
+
+\subsection*{The equilibria on the plane}
+Since \(S>0\), equilibria must lie on \(y=g(x)/2\), where \(H=g^2/4\) and
+\(Y=(G+L)/2\). Set \(\nu=1+m(p-1)\), an odd integer. On this graph each monomial \(z^aY^b\) in
+\(V_0^\flat\) has \(a+b\le p,\ b\le p-1\), hence restricted degree
+\(a+mb\le\nu\). The term of \(V_*\) linear in the input, after substitution
+of \(H/\sigma\), has restricted degree at most \(m(p-E)+2m=m(r+2E)\). The same bound holds for
+\(S\), and \(\nu-m(r+2E)=(m-1)^2\ge1\).
+The term \(xy^{p-1}\) on this graph has degree \(\nu\) with positive leading
+coefficient \((\lambda^m/(2b_\lambda))^{p-1}\). Choose a sufficiently small
+positive rational \(\delta\) avoiding the at most one cancellation value,
+and choose \(\eta_0\) so that
+\[
+ W_c(x)=\eta_0\bigl(\widehat V-b_M S+\delta xy^{p-1}\bigr)\big|_{y=g(x)/2}
+\]
+has positive leading coefficient.
+
+The remaining equilibrium equation is
+\begin{equation}\label{eq:critical}
+ g(x)\big[S(x,g(x)/2)\,g'(x)+\eps W_c(x)\big]=0.
+\end{equation}
+On both tails \(g'\) and \(W_c\) have the same sign. The bracket has no roots
+there for any positive \(\eps\). On the intervening compact interval \(Sg'\)
+has only the simple root \(x_c\), with positive derivative there. For sufficiently
+small \(\eps>0\), the bracket preserves that derivative sign near \(x_c\)
+and the sign of \(Sg'\) on the complement of this neighborhood. This gives
+exactly one continued root. The fixed equilibria \((\pm1,0)\) have Jacobian
+determinants \(-S(\pm1,0)^2g'(\pm1)^2<0\) at \(\eps=0\), and both remain
+saddles for small \(\eps\).
+
+\subsection*{Simple first returns}
+On \(\Gamma_h\) the substituted input equals \(h/\sigma\), so
+\[
+ \oint_{\Gamma_h}(-y)(\widehat V/S-b_M)\,\dd x=\Phi(h,h/\sigma).
+\]
+The integrals of the correction terms in \(R_\kappa/S\) depend smoothly on
+the regular energy. Their coefficients of \(\delta,\kappa\) have bounded
+\(C^1(h)\) norms on the compact intervals \(\sigma T\). Thus \(\delta\) can satisfy
+the leading-coefficient condition above while preserving the endpoint signs and
+strict slopes, up to the common sign \(\eta_0\). For odd \(D\), now choose one
+sufficiently small positive rational \(\kappa\) to retain these properties. The first variation
+\[
+ M_\kappa(h)=\oint_{\Gamma_h}(R_\kappa/S)\,\dd x
+\]
+then has one simple zero \(h_i\) in each interval.
+
+Take pairwise disjoint compact regular subannuli about the ovals \(\Gamma_{h_i}\).
+On a small closed energy interval about each \(h_i\), every unperturbed orbit
+returns transversely to \(\Sigma\) after one turn. Away from short initial and
+terminal arcs the compact paths stay a positive distance from the closed lower
+section. Smooth dependence of the flow and transversality preserve these first
+returns for small \(|\eps|\). The paths stay in their respective subannuli and
+their return times depend smoothly on \(h,\eps\). On an actual return path
+\(\gamma_{\eps,h}\), equation \eqref{eq:field} gives
+\[
+ \dd H=\eps(R_\kappa/S)\,\dd x,\qquad
+ \frac{\Pi_\eps(h)-h}{\eps}=\int_{\gamma_{\eps,h}}(R_\kappa/S)\,\dd x ,
+\]
+where \(\Pi_\eps\) is the return map in the section coordinate \(h=H|_\Sigma\).
+In flow time \(s\) the integrand is \(R_\kappa H_y\,\dd s\), smooth also at
+the turning points \(H_y=0\). Parametrizing by the fraction of the return time
+elapsed extends the quotient smoothly to \(Q(h,\eps)\) with \(Q(h,0)=M_\kappa(h)\).
+
+To specify a common threshold, shrink the section intervals so \(\mu_*>0\)
+bounds all endpoint magnitudes \(|M_\kappa|\) and interval slopes
+\(|M_\kappa'|\) from below. Choose \(e>0\) so the return maps and their smooth
+quotients exist on these intervals for \(|\eps|\le e\), and the equilibrium
+classification holds for \(0<\eps\le e\). Take \(e\) small enough that the continued
+equilibrium stays in a fixed disk in the bounded component of the complement of the innermost subannulus. Let \(L_*>1\) bound
+\(\|\partial_\eps Q\|_{C^1(h)}\) on these intervals for \(|\eps|\le e\).
+Then one can take
+\begin{equation}\label{eq:threshold}
+ \eps_0=\min\left\{e,\ \frac{\mu_*}{2L_*},\
+       \frac{1}{2(1+\|M_\kappa'\|_\infty+eL_*)}\right\}.
+\end{equation}
+For every \(0\le\eps<\eps_0\) the first two bounds preserve opposite endpoint
+signs and nonvanishing slopes. Each interval thus contains one simple zero of
+\(Q\), varying smoothly as \(h_i(\eps)=h_i+O(\eps)\) by the implicit function
+theorem. For \(0<\eps<\eps_0\) its return multiplier \(1+\eps Q_h(h_i(\eps),\eps)\)
+differs from one and lies in \((1/2,3/2)\) by the last bound.
+The orbit of \(h_i(\eps)\) thus keeps the winding number \(+1\) of \(\Gamma_{h_i}\)
+about the disk containing the continued equilibrium. The disjoint subannuli lie in a closed
+subdisk of \(\Omega\) bounded by an outer regular oval. Jordan separation
+therefore places the cycles in a single strict nest with both endpoint saddles
+outside. For fixed \(k\), we chose \(\tau\), then \(M,b_M\), then the graph bound \(C'\),
+then \(\lambda,\rho\) and the extension coefficient \(C_1\), then \(\sigma,\delta,\eta_0,\kappa\).
+All can be rational. Hence both \(X_0=S(H_y,-H_x)\) and \(Z=(0,R_\kappa)\)
+have rational coefficients, and \eqref{eq:threshold} applies to this same pair
+on all the selected intervals.
+
+\subsection*{The count as a function of degree}
+Taking a maximizing \(k\) in \eqref{eq:count} proves the finite-degree assertion
+of Theorem~\ref{th:main}. In degree 12 the only pair \((n,q)\) is \((2,12)\),
+giving \(13+12=25\). In degree 28 the two choices are \((18,28)\) and
+\((23,61)\), giving 369 and 1173. For the asymptotic, write \(z=m/D\).
+Uniformly over feasible \(k\) we have \(0<z\le1/5\),
+\(n=m(D-7m/2)/2+O(D)\), and \(q=n+2m^2+O(D)\). Consequently
+\[
+ \frac{n(2q+3-n)}{2D^4}
+ =f(z)+O(D^{-1}),\qquad f(z)=\frac{z^2}{8}(1-7z/2)(1+9z/2).
+\]
+Here \(f'(z)=z(2+3z-63z^2)/8>0\) on \((0,1/5]\), since the quadratic
+factor is concave and positive at both endpoints. Taking \(k=\lfloor C/10\rfloor\)
+gives \(z=1/5+O(D^{-1})\). Hence the maximum has leading coefficient
+\(f(1/5)=57/20000\), proving \eqref{eq:leading} for all integer degrees.
+\qed
+
+\section*{Declaration of generative AI and AI-assisted technologies in manuscript preparation}
+OpenAI 6.2 Astra (via Codex) was used to explore candidate constructions,
+develop and check parts of the proofs, write reproducibility code,
+revise earlier drafts, and audit the mathematical accuracy of manuscript
+revisions. Google Gemini 4 Neon Extra High (via Antigravity) was used
+to critique draft manuscripts and provide feedback on the exposition,
+mathematical arguments, and literature comparisons. The author takes
+full responsibility for the content of the final manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
