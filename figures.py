@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Vector illustrations of the limiting residue and the unperturbed lens."""
+"""Vector plots of the contour, unperturbed lens, and limiting moving roots."""
 
-from math import ceil, floor
 from pathlib import Path
 
 import matplotlib
@@ -11,8 +10,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 OUT = Path(__file__).resolve().parent / "figures"
-INK = "#1c3745"
-GRAY = "#555555"
+INK = "#203c4b"
+GRAY = "#606060"
 META = {"Creator": "figures.py", "CreationDate": None, "ModDate": None}
 plt.rcParams.update({
     "font.family": "STIXGeneral", "mathtext.fontset": "stix",
@@ -23,138 +22,116 @@ plt.rcParams.update({
 })
 
 
-def arrow(ax, start, end, color=INK, head_size=10):
+def arrow(ax, start, end, color=INK):
     ax.annotate("", xy=end, xytext=start,
-                arrowprops={"arrowstyle": "-|>", "lw": 1.0, "color": color,
-                            "mutation_scale": head_size, "shrinkA": 0, "shrinkB": 0})
+                arrowprops={"arrowstyle": "-|>", "lw": 1.15, "color": color,
+                            "mutation_scale": 10.5, "shrinkA": 0, "shrinkB": 0})
 
 
-def limiting_phase(theta, gamma, ell, first):
-    """Invert the exact cotangent relation on the indicated passage."""
-    total = 5*gamma.real + 3*gamma.imag/np.tan(theta)
-    right = (total + np.sqrt(total**2 - 16))/2
-    v = 4/right if first else right
-    v_min, v_max = (1, 2) if first else (3, 4)
-    assert np.all((v_min < v) & (v < v_max))
-    U = (4 - gamma*v)/(1 - gamma*v)
-    assert np.max(np.abs(np.angle(U) - theta)) < 5e-12
-    beta = -np.angle(1 - gamma*v)
-    return (ell*theta + beta)/np.pi - 0.25
-
-
-def phase_figure():
-    n, q = 2, 12
-    a = 1/(1024*(q+1))
-    gamma = (1 + 1j*a)/(1 - 1j*a)
-    eta = np.pi/(16*(q+1))
-    lo, hi = np.pi/2+eta, np.pi-eta
-    theta = np.linspace(lo, hi, 801)
-    fig, panels = plt.subplots(1, 2, figsize=(6.12, 2.39), sharey=True)
-    fig.subplots_adjust(left=0.079, right=0.982, top=0.85, bottom=0.235, wspace=0.15)
-    counts = []
-    for column, (ax, first) in enumerate(zip(panels, (True, False))):
-        for height in np.arange(5.5, 13, 1):
-            ax.axhline(height, lw=0.6, color="0.80", zorder=0)
-        for j in range(1, n+1):
-            ell = q-j+1
-            phase = limiting_phase(theta, gamma, ell, first)
-            assert np.all(np.diff(phase) > 0)  # as a function of theta on either passage
-            color = INK if j == 1 else GRAY
-            style = "-" if j == 1 else (0, (4, 2.7))
-            fill = color if j == 1 else "white"
-            ax.plot(theta/np.pi, phase, color=color, ls=style, lw=1.25)
-            levels = np.arange(ceil(phase[0]-0.5), floor(phase[-1]-0.5)+1) + 0.5
-            counts.append(len(levels))
-            for level in levels:
-                # The increasing branch in theta has exactly one crossing of this level.
-                left, right = lo, hi
-                for _ in range(54):
-                    mid = (left+right)/2
-                    if limiting_phase(mid, gamma, ell, first) < level:
-                        left = mid
-                    else:
-                        right = mid
-                angle = (left+right)/2
-                assert abs(limiting_phase(angle, gamma, ell, first)-level) < 2e-11
-                ax.plot(angle/np.pi, level, "o", color=color, mfc=fill,
-                        ms=4.2, mew=0.85, zorder=3)
-        ax.set_title("First passage" if first else "Second passage", loc="left", pad=4)
-        ax.set(xlim=(0.485, 1.015) if first else (1.015, 0.485),
-               ylim=(5.45, 13.0), xticks=[0.5, 0.75, 1.0], yticks=[6, 8, 10, 12],
-               xticklabels=[r"$1/2$", r"$3/4$", r"$1$"], xlabel=r"$\theta/\pi$")
-        if column == 0:
-            ax.set_ylabel(r"$\psi/\pi$")
-    assert counts == [7, 6, 6, 6]  # ordered by passage, then by window
-    fig.savefig(OUT/"phase.pdf", metadata=META)
-    plt.close(fig)
-
-
-def normalized_teardrop(x, K):
-    w = (x*x-1)*(0.25+1j*K*x)
-    return 4*w.real, w.imag/K
+def teardrop(x):
+    """Coordinates (Re(w)/K, 4 Im(w)) with the contour oriented by increasing x."""
+    return x*(x*x-1), 1-x*x
 
 
 def oval(angle, h):
-    """Both graph branches for m=2, with regular sampling at the two tips."""
+    """Branches of (x^2-1)y-y^2=h sampled regularly at both turning points."""
     root = 2*np.sqrt(h)
     radius = np.sqrt(1-root)
     x = radius*np.sin(angle)
-    discriminant_root = radius*np.cos(angle)*np.sqrt(1+root-x*x)
+    gap = radius*np.cos(angle)*np.sqrt(1+root-x*x)
     mid = (x*x-1)/2
-    return x, mid-discriminant_root/2, mid+discriminant_root/2
+    return x, mid-gap/2, mid+gap/2
 
 
 def geometry_figure():
-    fig, (complex_plane, lens) = plt.subplots(1, 2, figsize=(6.18, 2.22))
-    fig.subplots_adjust(left=0.085, right=0.989, top=0.856, bottom=0.225, wspace=0.37)
+    fig, (plane, lens) = plt.subplots(1, 2, figsize=(6.25, 2.42))
+    fig.subplots_adjust(left=.089, right=.978, top=.85, bottom=.225, wspace=.42)
     x = np.linspace(-1, 1, 1001)
-    K = 16*(12+1)
-    u, v = normalized_teardrop(x, K)
-    assert np.max(abs(v*v-u*u*(1+u))) < 2e-15
+    u, v = teardrop(x)
+    assert np.max(abs(u*u-v*v*(1-v))) < 2e-15
     assert (u[0], v[0]) == (u[-1], v[-1]) == (0, 0)
-    complex_plane.plot(u, v, color=INK, lw=1.5)
-    for center in (-0.78, 0.67):
-        arrow(complex_plane, normalized_teardrop(center-0.028, K),
-              normalized_teardrop(center+0.028, K), head_size=12)
-    complex_plane.plot([0, 0], [-0.445, 0.432], ls=(0, (3, 2)), color=GRAY, lw=1.0)
-    arrow(complex_plane, (0, 0.32), (0, 0.455), GRAY)
-    complex_plane.plot(0, 0, "o", ms=3, color=INK)
-    complex_plane.annotate("tip", xy=(0, 0), xytext=(5, 5), textcoords="offset points",
-                           fontsize=9, color=INK)
-    complex_plane.set(xlim=(-1.08, 0.12), ylim=(-0.47, 0.47),
-                      xticks=[-1, -0.5, 0], yticks=[-0.4, 0, 0.4],
-                      xlabel=r"$4\,\mathrm{Re}\,w$", ylabel=r"$\mathrm{Im}\,w/K$")
-    complex_plane.set_title("Auxiliary complex plane", loc="left", pad=4)
-
-    lens.plot(x, x*x-1, color=INK, lw=1.5)
+    assert np.sum(u[:-1]*np.diff(v)-v[:-1]*np.diff(u)) > 0
+    # In the plotted units the sector is |u| < v/2 and 0 < v < 1/4.
+    height = .25
+    assert .5**2 < 1-height
+    plane.fill([0, -height/2, height/2], [0, height, height],
+               facecolor=".80", edgecolor=".48", linewidth=.55)
+    plane.plot(u, v, color=INK, lw=1.5)
+    for at in (-.72, .67):
+        arrow(plane, teardrop(at-.03), teardrop(at+.03))
+    plane.axhline(0, ls=(0, (4, 2)), color=GRAY, lw=.95)
+    arrow(plane, (.27, 0), (.44, 0), GRAY)
+    plane.text(.21, .045, "real axis", color=GRAY, fontsize=9)
+    plane.set(xlim=(-.49, .49), ylim=(-.11, 1.13), xticks=[-.4, 0, .4],
+              yticks=[0, .5, 1], xlabel=r"$\mathrm{Re}\, w/K$", ylabel=r"$4\,\mathrm{Im}\,w$")
+    plane.set_title("Auxiliary complex plane", loc="left", pad=5)
+    lens.plot(x, x*x-1, color=INK, lw=1.45)
     lens.plot([-1, 1], [0, 0], color=INK, lw=1.35)
-    # The positive boundary orientation follows the polynomial edge to the right.
-    x_left, x_right = -0.71, -0.59
-    arrow(lens, (x_left, x_left**2-1), (x_right, x_right**2-1))
-    lens.text(-1.03, -0.82, r"$y=g(x)$", fontsize=9, color=INK)
-    lens.text(0.48, 0.04, r"$y=0$", fontsize=9, color=INK)
+    arrow(lens, (-.72, .72**2-1), (-.59, .59**2-1))
+    arrow(lens, (.55, 0), (.33, 0))
     angle = np.linspace(-np.pi/2, np.pi/2, 501)
     for h in (1/25, 3/25):
         t, lower, upper = oval(angle, h)
         for branch in (lower, upper):
-            assert np.max(abs((t*t-1)*branch-branch**2-h)) < 2e-15
-        lens.plot(np.r_[t, t[::-1]], np.r_[lower, upper[::-1]], color=GRAY, lw=0.95)
-    # A short arrow on the lower branch points toward increasing x.
-    t, lower, _ = oval(np.array([0.44, 0.57]), 1/25)
+            assert np.max(abs((t*t-1)*branch-branch*branch-h)) < 2e-15
+        lens.plot(np.r_[t, t[::-1]], np.r_[lower, upper[::-1]], color=GRAY, lw=.95)
+    t, lower, _ = oval(np.array([.44, .57]), 1/25)
     arrow(lens, (t[0], lower[0]), (t[1], lower[1]), GRAY)
-    lens.plot([0, 0], [-1, -0.5], ls=(0, (1, 2)), color=INK, lw=1.05)
-    lens.text(-0.16, -0.77, r"$\Sigma$", color=INK)
-    lens.plot(0, -0.5, "o", color=INK, ms=4.3)
-    lens.plot([-1, 1], [0, 0], "x", color="black", ms=6.4, mew=1.35, clip_on=False)
-    lens.set(xlim=(-1.13, 1.13), ylim=(-1.09, 0.2), xticks=[-1, 0, 1],
-             yticks=[-1, -0.5, 0], xlabel=r"$x$", ylabel=r"$y$")
+    lens.plot(0, -.5, "o", color=INK, ms=4.2)
+    lens.plot([-1, 1], [0, 0], "x", color="black", ms=6.3, mew=1.3)
+    lens.set(xlim=(-1.13, 1.13), ylim=(-1.1, .16), xticks=[-1, 0, 1],
+             yticks=[-1, -.5, 0], xlabel=r"$x$", ylabel=r"$y$")
     lens.set_aspect("equal", adjustable="box")
-    lens.set_title("Physical period annulus", loc="left", pad=4)
+    lens.set_title("Physical period annulus", loc="left", pad=5)
     fig.savefig(OUT/"geometry.pdf", metadata=META)
+    plt.close(fig)
+
+
+def crossings_figure():
+    fig, (left, right) = plt.subplots(1, 2, figsize=(6.12, 2.12))
+    fig.subplots_adjust(left=.09, right=.98, top=.83, bottom=.23, wspace=.43)
+    # Draw one representative nodal ray. The same construction applies at
+    # every phase (2*l-1)*pi/(2*a) of the order-a readout.
+    angle = np.pi/4
+    cotangent = 1/np.tan(angle)
+    for ax, pole in ((left, False), (right, True)):
+        ax.axhline(0, color=".7", lw=.65)
+        ax.axvline(0, color=".7", lw=.65)
+        if pole:
+            # Finite parameters only. The two ends tend to the origin.
+            phi = np.linspace(np.pi-.027, .027, 1001)
+            inputs = 1/np.tan(phi)
+            path = 1/(inputs-1j)
+            mark = 1/(cotangent-1j)
+            assert np.max(abs(abs(path-.5j)-.5)) < 5e-15
+            assert np.all(np.diff(inputs) > 0) and np.all(abs(path) > 0)
+            arrow_points = 1/(np.array([-.68, -.46])-1j)
+            ax.set(xlim=(-.73, .73), ylim=(-.09, 1.15), xticks=[-.5, 0, .5],
+                   yticks=[0, .5, 1])
+            ax.set_aspect("equal", adjustable="box")
+            ax.set_title("Near a pole", loc="left", pad=5)
+        else:
+            path = -np.linspace(-2.15, 2.15, 251)+1j
+            zero_input = -cotangent
+            mark = -zero_input+1j
+            arrow_points = -np.array([.25, .76])+1j
+            ax.set(xlim=(-2.3, 2.3), ylim=(-.14, 1.36), xticks=[-2, 0, 2], yticks=[0, 1])
+            ax.set_title("Near a zero", loc="left", pad=5)
+        ax.plot(path.real, path.imag, color=INK, lw=1.45)
+        assert abs(np.angle(mark)-angle) < 1e-14 and abs((mark**2).real) < 1e-14
+        ray_end = 1.23*mark
+        ax.plot([0, ray_end.real], [0, ray_end.imag], ls=(0, (3, 2)),
+                color=GRAY, lw=.9)
+        ax.plot(mark.real, mark.imag, "o", mfc="white", mec=INK, mew=1.05, ms=5)
+        a, b = arrow_points
+        arrow(ax, (a.real, a.imag), (b.real, b.imag))
+        ax.set_xlabel(r"$\mathrm{Re}\,\zeta$")
+        ax.set_ylabel(r"$\mathrm{Im}\,\zeta$")
+    fig.savefig(OUT/"crossings.pdf", metadata=META)
     plt.close(fig)
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    phase_figure()
     geometry_figure()
+    crossings_figure()

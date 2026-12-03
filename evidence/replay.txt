@@ -1,0 +1,60 @@
+Uniform-row coefficient below 0.0066342517. Combined-row coefficient strictly between 0.0067108967366808 and 0.0067108967366810.
+At m/D -> 5/28, n/D^2 -> 15/448 and k/D^2 -> 1/392, the exact coefficient is 263993/39337984.
+At m/D -> 3/20 fourth multiplicity improves the triple row there by 361/5120000.
+D     uniform-G  combined-G uniform-L combined-L
+12    62         62         71        71
+16    196        202        217       238
+18    284        299        311       347
+20    386        414        672       672
+22    1008       1008       1092      1092
+25    1584       1675       1752      1752
+26    1960       2005       2100      2236
+28    2520       2611       2736      2946
+29    2728       2943       3108      3108
+32    5108       5108       5405      5405
+36    8198       8408       8705      9201
+40    11792      12353      13520     13520
+60    68682      72085      73152     76248
+80    230048     240201     238656    250300
+100   578732     600887     593600    621152
+Actual degree 28, positivity case 2, multiplicity 3, 23 nodes, 10 polynomial coefficients and 1 logarithmic coefficient.
+Exact real-node moments 0 through 10 vanish. Moment 11 is nonzero.
+Complex Hermite conditions verified coefficientwise at 23 real nodes (divisor degree 80).
+Projected spatial degrees by energy power: 114, 53, 53, 48, 34.
+Limit jet ranks by energy power: 115, 95, 75, 55, 35. All lifted one-form identities verified modulo the curve.
+m=4, vertical power 3: two transverse top intersections, one off-top critical point in the plane (exact Sturm counts).
+Exact rational assembly at D=28, nu=2: degrees (H,S,X)=(5,24,28), both saddle speeds positive, displacement identity exact.
+Top kernel at xi=1: 20 certified moments, inverse infinity norm below 2^512.
+The scaled moment system of order 10 encloses the polynomial/suffix ratio within 2^-8000000 on all root disks.
+At u=1/4 the differentiated rational pencil independently encloses the residue sum in all 24 windows.
+D=28 crossings in energy order: 157, 155, 148, 146, 139, 137, 130, 128, 121, 119, 112, 110, 103, 101, 95, 94, 88, 87, 81, 80, 74, 73, 67, 66. Total 2611.
+On all brackets the normalized finite sum and its derivative have errors <2^-2200 and <2^-2197.
+One unweighted t margin is 2^-61824712576. A common real-axis cutoff is 2^158979377134.
+Actual degree 28, positivity case 1, multiplicity 3, 23 nodes, 3 polynomial coefficients and 1 logarithmic coefficient.
+Exact real-node moments 0 through 3 vanish. Moment 4 is nonzero.
+Complex Hermite conditions verified coefficientwise at 23 real nodes (divisor degree 80).
+Projected spatial degrees by energy power: 121, 51, 51, 48, 41.
+Limit jet ranks by energy power: 122, 102, 82, 62, 42. All lifted one-form identities verified modulo the curve.
+m=4, vertical power 4: two transverse top intersections, one off-top critical point in the lens (exact Sturm counts).
+Exact rational assembly at D=28, nu=1: degrees (H,S,X)=(5,24,28), both saddle speeds positive, displacement identity exact.
+Top kernel at xi=1: 25 certified moments, inverse infinity norm below 2^512.
+The scaled moment system of order 3 encloses the polynomial/suffix ratio within 2^-8000000 on all root disks.
+At u=1/4 the differentiated rational pencil independently encloses the residue sum in all 24 windows.
+D=28 crossings in energy order: 173, 171, 164, 162, 155, 153, 146, 144, 137, 135, 128, 126, 119, 117, 110, 108, 101, 99, 92, 90, 83, 82, 76, 75. Total 2946.
+On all brackets the normalized finite sum and its derivative have errors <2^-2200 and <2^-2197.
+One unweighted t margin is 2^-65136750736. A common real-axis cutoff is 2^184372021306.
+Actual degree 25, positivity case 1, multiplicity 4, 14 nodes, 4 polynomial coefficients and 1 logarithmic coefficient.
+Exact real-node moments 0 through 4 vanish. Moment 5 is nonzero.
+At the endpoint k=n-1 all pole coefficients can be equalized, erasing the top block exactly.
+Complex Hermite conditions verified coefficientwise at 14 real nodes (divisor degree 62).
+Projected spatial degrees by energy power: 51, 29, 29, 29, 28, 22.
+Limit jet ranks by energy power: 53, 47, 41, 35, 29, 23. All lifted one-form identities verified modulo the curve.
+m=2, vertical power 2: two transverse top intersections, one off-top critical point in the lens (exact Sturm counts).
+Exact rational assembly at D=25, nu=1: degrees (H,S,X)=(3,22,25), both saddle speeds positive, displacement identity exact.
+Top kernel at xi=1: 24 certified moments, inverse infinity norm below 2^512.
+The scaled moment system of order 4 encloses the polynomial/suffix ratio within 2^-8000000 on all root disks.
+At u=1/4 the differentiated rational pencil independently encloses the residue sum in all 15 windows.
+D=25 crossings in energy order: 95, 90, 87, 79, 76, 68, 65, 57, 54, 46, 43, 36, 34, 27, 25. Total 882.
+On all brackets the normalized finite sum and its derivative have errors <2^-2200 and <2^-2197.
+One unweighted t margin is 2^-22400424256. A common real-axis cutoff is 2^66082549814.
+Small rational assemblies verify physical degrees and the displacement identity. One common genuine first-return argument supplies each family's cycles.
