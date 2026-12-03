@@ -536,8 +536,8 @@ When \(L=2\), \(0\le z\le1/4\) and the limiting count is bounded by
 \[
  F_2(z)=a(w-a/4)=z^2(2-7z)(14+15z)/64 .
 \]
-Indeed \(v\le a+O(D^{-1})\) and \(v(w-v/4)\) is increasing on
-\([0,a]\). For \(L=3\) the limit of the node budget is
+Indeed \(v\le n_{\max}/D^2<a(z)\) for every finite allocation,
+and \(v(w-v/4)\) is increasing on \([0,a(z)]\). For \(L=3\) the limit of the node budget is
 \(v=a-(6z-1)_+^2/4+O(D^{-1})\), since it is the smaller of the speed
 and last trace budgets. On \([0,1/6]\) the leading term increases to
 \(545/82944\), by the calculation before \eqref{eq:quartic}.
@@ -556,6 +556,8 @@ Substituting in \(G_4\) gives the two leading polynomials
                            &&(1/7\le z\le1/6).
  \end{aligned}
 \]
+The interval \([1/7,1/6]\) contains the entire upper branch of
+the feasible \(L=4\) region, even before imposing \(k\le n-2\).
 The rational comparisons below bound all four polynomials. For each
 difference \(f\), take \(f,f'\), followed by negative polynomial
 remainders until a constant is reached. The signs are in this order.

@@ -100,7 +100,7 @@ three equilibria. The theorem gives
 \[
  \liminf_{D\to\infty} H^{(3)}_{\rm nest}(D)/D^4\ge\Cstar .
 \]
-The coefficient is maximal among the degree allocations defined here.
+The coefficient is maximal within the four allocation classes in Section~\ref{sec:budget}.
 The same construction gives a lower bound for the unrestricted Hilbert number.
 
 \subsection*{Related constructions}
@@ -202,7 +202,9 @@ Each input window has the form \(t=\lambda_j+\delta_j u\) with
 \(\delta_j=\eta b_j\). Fix any \(U_0>0\) and let \(|u|\le U_0\) in every window.
 
 \begin{lemma}\label{lem:poles}
-For sufficiently small \(\eta\), then \(\gamma\), then \(\tau\), the windows
+For sufficiently small \(\eta>0\), then sufficiently small \(\gamma>0\),
+choose a sufficiently large rational \(K>0\) for \eqref{eq:teardrop}.
+For all sufficiently small \(\tau>0\) after these choices, the windows
 are disjoint in \((0,1/2)\). On scale \(e_i\) the pencil has a simple root
 \(e_i v_i\), where, for fixed \(\eta,\gamma\),
 \[
@@ -236,7 +238,11 @@ perturbation threshold.
 A pole fixed on the real axis would obstruct integration along that axis.
 We remove its principal part before choosing the numerator. Let \(L\ge2\)
 be the common multiplicity in the divisor \(B=A^L C\).
-Fix \(q_\star\) and \(0\le k\le n-2\) as in Section~\ref{sec:budget}.
+Fix an admissible allocation from Section~\ref{sec:budget}.
+The moment calculation uses \(0\le k\le\min(n-2,q-n)\).
+For the subsequent real-axis comparison we use
+\(b\ge L+1\) and \(q_\star-n+2\le(b+1)s\); the spatial lifts use the
+speed and trace budgets in \eqref{eq:tests}.
 For any real monic \(R\) of degree \(Q=q_\star+Ln+g\), set
 \[
  C_j=\remn_B(RA^j F^{-j-1}),\quad
@@ -298,8 +304,8 @@ moving poles will sample it.
 
 \begin{lemma}[Separated real nodes]\label{lem:moments}
 Suppose \(a_i=c_i\tau^{n+1-i}\) with fixed nonzero real \(c_i\).
-Let \(\omega_i\ne0\) be real weights with
-\(|\omega_i/\omega_j|=O(\tau)\) for \(i<j\).
+Let \(\omega_i=\omega_i(\tau)\ne0\) be real weights with
+\(|\omega_i/\omega_j|=O(\tau)\) for \(i<j\) as \(\tau\downarrow0\).
 For \(0\le k\le n-2\), let \(\mathcal J=\{n-k+1,\ldots,n\}\) and
 \(D_{\mathcal J}(w)=\prod_{j\in\mathcal J}(w-a_j)\).
 For all sufficiently small \(\tau>0\) there are a unique monic polynomial
@@ -309,8 +315,10 @@ For all sufficiently small \(\tau>0\) there are a unique monic polynomial
 \end{equation}
 On every scale \(w=e_h v\), where \(e_h=\tau^{n+1-h}\),
 the ratio \(P_k/D_{\mathcal J}\) tends to \(1\) in \(C^1(v)\)
-on compact sets disjoint from \(0,c_h\). Rational nodes and weights
-give rational coefficients. The next moment is nonzero.
+uniformly on each fixed compact set disjoint from \(0,c_h\).
+The estimates depend on the fixed node data and bounds for the weight
+ratios (the allocation and \(\eta,\gamma\) are fixed in our application).
+Rational nodes and weights give rational coefficients. The next moment is nonzero.
 \end{lemma}
 \begin{proof}
 Taking \(j=0\) determines the common correction. Subtracting the mean
@@ -461,12 +469,13 @@ using a polynomial \(T_\ell(x)\) of degree \(<b\) divided by
 \(K_0(x,t)=1+(\xi x-\ell t)^2\), with error \(<\mu/8\).
 
 \begin{proposition}\label{prop:lens}
-Every allocation in Section~\ref{sec:budget} determines rational
+Every admissible allocation in Section~\ref{sec:budget} determines rational
 polynomials \(H,S^\flat,A^\flat,B^\flat\) with the following properties.
 The polynomial \(H\) of degree \(E=m+1\) has a period lens with bottom
 \(\Delta=0\), chord \(y=0\), and \(H=-y\Delta\).
 For independent real \(t\), \(S^\flat(x,y,t)>0\) throughout the prescribed
-region. On the closed lens the one-form
+region. Orient \(\partial\Omega\) counterclockwise, in the direction of
+the Hamiltonian flow along its regular arcs. The one-form
 \(\omega^\flat=(A^\flat\,\dd x+B^\flat\,\dd y)/S^\flat\) satisfies
 \[
  \left\|\oint_{\partial\Omega}\omega^\flat-J\right\|_{C^1(T)}<\mu/2 .
@@ -575,8 +584,8 @@ write \(T_f=T_d(p_{L+1})\). The two choices of node count are
  \text{moment cancellation}&3,4&n_{\max}&\ind_{2n>T_f}&(2n-T_f-\iota)_+
 \end{array}
 \]
-These four choices of multiplicity and node rule define the family
-in the maximum \eqref{eq:integer}. The uniform rule limits the number
+These four choices of multiplicity and node rule are the classes
+over which the maximum in \eqref{eq:integer} is taken. The uniform rule limits the number
 of nodes to fit the last input coefficient. The second rule spends
 moments only if that coefficient exceeds its budget. In both lines put
 \begin{equation}\label{eq:params}

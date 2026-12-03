@@ -108,7 +108,6 @@ def crossings_figure():
             arrow_points = 1/(np.array([-.68, -.46])-1j)
             ax.set(xlim=(-.73, .73), ylim=(-.09, 1.15), xticks=[-.5, 0, .5],
                    yticks=[0, .5, 1])
-            ax.set_aspect("equal", adjustable="box")
             ax.set_title("Near a pole", loc="left", pad=5)
         else:
             path = -np.linspace(-2.15, 2.15, 251)+1j
@@ -117,6 +116,7 @@ def crossings_figure():
             arrow_points = -np.array([.25, .76])+1j
             ax.set(xlim=(-2.3, 2.3), ylim=(-.14, 1.36), xticks=[-2, 0, 2], yticks=[0, 1])
             ax.set_title("Near a zero", loc="left", pad=5)
+        ax.set_aspect("equal", adjustable="box")
         ax.plot(path.real, path.imag, color=INK, lw=1.45)
         assert abs(np.angle(mark)-angle) < 1e-14 and abs((mark**2).real) < 1e-14
         ray_end = 1.23*mark
@@ -127,6 +127,10 @@ def crossings_figure():
         arrow(ax, (a.real, a.imag), (b.real, b.imag))
         ax.set_xlabel(r"$\mathrm{Re}\,\zeta$")
         ax.set_ylabel(r"$\mathrm{Im}\,\zeta$")
+    fig.canvas.draw()
+    for ax in (left, right):
+        o, ex, ey = ax.transData.transform([(0, 0), (1, 0), (0, 1)])
+        assert np.isclose(np.linalg.norm(ex-o), np.linalg.norm(ey-o))
     fig.savefig(OUT/"crossings.pdf", metadata=META)
     plt.close(fig)
 
