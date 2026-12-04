@@ -13,6 +13,12 @@ A speed positive on the whole plane gives exactly three equilibria, including tw
 - [Figure source](figures.py) and vector diagrams of the [lens and contour](figures/geometry.pdf) and [moving roots](figures/crossings.pdf)
 - [Certificate guide](evidence/certificates.md), [recorded output](evidence/replay.txt) and [checks](checks/)
 
+## Lean 4 formalization
+
+[Theorem 1.1](formalization/Waterdrop/MainTheorem.lean) has been formalized and kernel-checked in Lean 4 for both positivity classes, including the shared quartic coefficient and cubic-order remainder. See the [formal statement, manuscript version and replay instructions](formalization/README.md).
+
+[![Lean proofs (latest manual run on main)](https://github.com/h-lu/hilbert-numbers-single-edge-quartic-lower-bound/actions/workflows/lean.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/h-lu/hilbert-numbers-single-edge-quartic-lower-bound/actions/workflows/lean.yml?query=branch%3Amain+event%3Aworkflow_dispatch)
+
 ## Build and replay
 
 The checked environment used 64-bit CPython 3.14.4. The Python dependencies, including the font-subsetting library used by the vector plots, are pinned in [requirements.txt](requirements.txt). The paper uses pdfLaTeX, BibTeX, AMS-LaTeX, Latin Modern, geometry, graphicx and hyperref. The commands below also use pip 22.3 or later, GNU Make 4.3 or later, latexmk, diff and sha256sum. Building the archive uses GNU tar and gzip.

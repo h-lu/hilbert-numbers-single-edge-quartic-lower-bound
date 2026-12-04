@@ -1,0 +1,41 @@
+name = "waterdrop"
+version = "0.1.0"
+defaultTargets = ["Waterdrop"]
+
+[[require]]
+name = "hilbert16"
+path = ".deps/hilbert16/lean"
+
+[[require]]
+name = "quarticHilbert"
+git = "https://github.com/h-lu/hilbert-numbers-quartic-lower-bound.git"
+rev = "73b99b9b0e9de810eb5eb2ce2385637cd2f86519"
+subDir = "formalization/lean"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+
+[[lean_lib]]
+name = "QuarticAngularLift"
+srcDir = ".lake/packages/quarticHilbert/formalization/probes"
+roots = ["Probe.AngularLift"]
+
+[[lean_lib]]
+name = "SparseInterval"
+srcDir = "vendor/sparse"
+roots = ["SparseLienard.Interval"]
+
+[[lean_lib]]
+name = "QuarticReturn"
+srcDir = ".lake/packages/quarticHilbert/formalization/companion"
+roots = ["SmoothFirstReturn"]
+
+[[lean_lib]]
+name = "Waterdrop"
