@@ -1,0 +1,4 @@
+dae61328d9e693513bf9801713f06ecf25256202ba7917bd60cd21b5a3fa23d3  vendor/quartic/lean-4.36.patch
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  vendor/quartic/LICENSE
+dac3b88ec1cc151eb235cbaeb355428402c2cb9c49356d9df29a80dcd8b87579  vendor/sparse/SparseLienard/Interval.lean
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  vendor/sparse/LICENSE
