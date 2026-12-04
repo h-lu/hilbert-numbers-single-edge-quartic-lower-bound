@@ -2,9 +2,13 @@
 
 **Haibo Lu · Shanghai Institute of Technology**
 
+**Current manuscript: v1.0.0 (22 pages).** [Read the paper](paper.pdf) · [Download the source and certificates](artifacts/waterdrop-source.tar.gz).
+
 For each integer $D\ge12$, the paper gives rational polynomial fields $X_0,Z$ and one threshold for each constructed pair. Every sufficiently small positive $\varepsilon$ gives a field $X_0+\varepsilon Z$ of exact degree $D$ with a nest of hyperbolic limit cycles. Every selected cycle encloses the same single equilibrium.
 
 A speed positive on the whole plane gives exactly three equilibria, including two exterior saddles. A speed positive on the closed period lens gives between three and $D^2$ equilibria, again with two exterior saddles. Both integer guarantees have leading coefficient $C_\star=0.0067108967366808\ldots$ at order $D^4$. Equation (1.1) defines it algebraically. Section 5 gives the integer formula and proves feasibility for every degree in the theorem.
+
+The construction uses separated root scales and a single curved polynomial edge. A different moving pole dominates on each input window. The straight chord approximates the negative of one common polynomial in the return integral. The introduction compares this mechanism with Lundberg’s moving disk root and polynomial shear, and distinguishes their equilibrium hypotheses.
 
 ## Paper and reproduction materials
 
@@ -15,7 +19,7 @@ A speed positive on the whole plane gives exactly three equilibria, including tw
 
 ## Lean 4 formalization
 
-[Theorem 1.1](formalization/Waterdrop/MainTheorem.lean) has been formalized and kernel-checked in Lean 4 for both positivity classes, including the shared quartic coefficient and cubic-order remainder. See the [formal statement, manuscript version and replay instructions](formalization/README.md).
+[Theorem 1.1](formalization/Waterdrop/MainTheorem.lean) has been formalized and kernel-checked in Lean 4 for both positivity classes, including the shared quartic coefficient and cubic-order remainder. Theorem 1.1 and the defining equation for $C_\star$ are unchanged from the manuscript revision used for the Lean statement. See the [formal statement, version mapping and replay instructions](formalization/README.md). The badge follows the latest manually triggered Lean run on `main`; it does not request a new run.
 
 [![Lean proofs (latest manual run on main)](https://github.com/h-lu/hilbert-numbers-single-edge-quartic-lower-bound/actions/workflows/lean.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/h-lu/hilbert-numbers-single-edge-quartic-lower-bound/actions/workflows/lean.yml?query=branch%3Amain+event%3Aworkflow_dispatch)
 

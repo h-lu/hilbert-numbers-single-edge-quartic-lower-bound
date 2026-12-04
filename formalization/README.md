@@ -2,7 +2,7 @@
 
 [Paper (Zenodo)](https://doi.org/10.5281/zenodo.24778732) · [Formal statement](Waterdrop/Statement.lean) · [Kernel-checked theorem](Waterdrop/MainTheorem.lean)
 
-`Waterdrop.main_theorem : Waterdrop.MainStatement` formalizes Theorem 1.1 of the public 17-page manuscript, revision [`c35d58e`](https://github.com/h-lu/hilbert-numbers-single-edge-quartic-lower-bound/tree/c35d58e86336b4bda6ddd2a51f179f2bb269cd9e). That PDF has SHA-256 `cbb07c0a5e040f76bf5283475ecd59f4c1863eb73100ce679e6552faa0e3fd2e`.
+`Waterdrop.main_theorem : Waterdrop.MainStatement` was matched to Theorem 1.1 of the original public 17-page manuscript, revision [`c35d58e`](https://github.com/h-lu/hilbert-numbers-single-edge-quartic-lower-bound/tree/c35d58e86336b4bda6ddd2a51f179f2bb269cd9e). That PDF has SHA-256 `cbb07c0a5e040f76bf5283475ecd59f4c1863eb73100ce679e6552faa0e3fd2e`. The [22-page v1.0.0 manuscript](../paper.pdf) keeps the source text of Theorem 1.1 and equation (1.1) unchanged. Its PDF has SHA-256 `415f08f2010058ab64e822a6e97df70c152ec68e58c9b519bffd0f1a96c6437c`. No Lean proof code changed in this release.
 
 - [Whole-plane positivity](Waterdrop/Dynamics/PlaneRealization.lean): for each degree $D\ge12$, the constructed family realizes the specified nested hyperbolic limit cycles for every sufficiently small positive perturbation. The plane has exactly three equilibria: one inside all the selected cycles and two exterior saddles.
 - [Closed-lens positivity](Waterdrop/Dynamics/EquilibriumWitness.lean): the corresponding realization has between three and $D^2$ equilibria in the plane. In both cases, the selected cycles tend to distinct regular energy ovals.

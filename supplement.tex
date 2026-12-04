@@ -1,42 +1,48 @@
-\clearpage
 \appendix
 \section*{Supplement to the proof}
 The pole calculation is in Appendices~\ref{app:roots} and~\ref{app:res}.
-Appendix~\ref{app:reference} identifies the common polynomial read by the
-chord. Appendix~\ref{app:lens} realizes both traces in one period annulus,
-and Appendix~\ref{app:degree} controls actual degree and equilibria.
+Appendix~\ref{app:reference} gives the tail and kernel estimates for the
+chord correction. Appendix~\ref{app:lens} realizes both traces in one
+period annulus. Appendix~\ref{app:degree} determines the leading
+homogeneous terms and estimates the drift at large distances.
 Appendix~\ref{app:bounds} compares the remaining degree allocations.
 
 \section{Location of the poles and separation of the weights}\label{app:roots}
-\subsection{Roots of the pencil}
-Write \(\Delta Z_i=Z_i-Z_{i-1}\).
-At \(w=e_h v\), divide \(P\) by
-\(e_h\prod_{i\ne h}(e_hv-a_i)\). The resulting root equation is
+The same node scales enter two different estimates. We first locate
+every root of \(P(\cdot,t)\) relative to the contour in
+Lemma~\ref{lem:poles}. We then verify the weight hypothesis of
+Lemma~\ref{lem:moments} for the interpolation at the fixed nodes.
+\subsection{Roots of the pencil}\label{ss:roots}
+In the pencil \eqref{eq:pencil} the nodes are \(a_i=c_i e_i\) with
+\(e_i=\tau^{n+1-i}\). Write \(\Delta Z_\ell=Z_\ell-Z_{\ell-1}\).
+At \(w=e_i v\), divide \(P\) by
+\(e_i\prod_{\ell\ne i}(e_i v-a_\ell)\). The resulting root equation is
 \begin{align}
- D_h(v)&=(Z_h-t)v-c_h(Z_{h-1}-t)+(v-c_h)E_h(v)=0,\label{eq:local}\\
- E_h(v)&=\sum_{i<h}\Delta Z_i\,\frac{c_i\tau^{h-i}}{v-c_i\tau^{h-i}}
-  +\sum_{i>h}\Delta Z_i\,\frac{\tau^{i-h}v}{\tau^{i-h}v-c_i}
-  +\gamma^{-1}e_h v(1-\ii e_hv)^{s-1}.\nonumber
+ D_i(v)&=(Z_i-t)v-c_i(Z_{i-1}-t)+(v-c_i)E_i(v)=0,\label{eq:local}\\
+ E_i(v)&=\sum_{\ell<i}\Delta Z_\ell\,\frac{c_\ell\tau^{i-\ell}}{v-c_\ell\tau^{i-\ell}}
+  +\sum_{\ell>i}\Delta Z_\ell\,\frac{\tau^{\ell-i}v}{\tau^{\ell-i}v-c_\ell}
+  +\gamma^{-1}e_i v(1-\ii e_i v)^{s-1}.\nonumber
 \end{align}
 Fix \(\eta,\gamma\). On the compact real windows and at \(t=0\) the
-limiting root \(v_h^0=c_h(t-Z_{h-1})/(t-Z_h)\) is separated from both
-0 and \(c_h\), because the heights are positive and \(\Delta Z_h\ne0\).
+limiting root \(v_i^0=c_i(t-Z_{i-1})/(t-Z_i)\) is separated from both
+0 and \(c_i\), because the heights are positive and \(\Delta Z_i\ne0\).
 Equation \eqref{eq:local} extends smoothly to \(\tau=0\) near each root,
-with \(\partial_vD_h=Z_h-t\ne0\) there. The implicit function theorem
-and compactness give simple roots \(v_h\to v_h^0\) with one \(u\)-derivative
-uniformly. Their rescalings \(e_hv_h\) are disjoint. Direct division gives
+with \(\partial_vD_i=Z_i-t\ne0\) there. The implicit function theorem
+and compactness give simple roots \(v_i\to v_i^0\) with one \(u\)-derivative
+uniformly. Their rescalings \(e_i v_i\) are disjoint. Direct division gives
 \[
- \Imag v_h^0=\frac{c_h\eta}{|t-Z_h|^2}
- \big[(b_h-b_{h-1})t+b_{h-1}\lambda_h-b_h\lambda_{h-1}\big].
+ \Imag v_i^0=\frac{c_i\eta}{|t-Z_i|^2}
+ \big[(b_i-b_{i-1})t+b_{i-1}\lambda_i-b_i\lambda_{i-1}\big].
 \]
-This is negative at marked nodes. At an active node its sign is that of
-\(7t-4\lambda_{h-1}\). At the center \(\lambda_j\) this is positive
-exactly for \(h\le j+1\), and at \(t=0\) it is strictly negative.
+At a mark \(c_i=-4\) and \(b_i=b_{i-1}\), so the sign is negative.
+At an active node \(c_i=4,\ b_i=8b_{i-1}\). Since
+\(\lambda_i=4\lambda_{i-1}\), the sign is that of \(7t-4\lambda_{i-1}\). At the center \(\lambda_j\) this is positive
+exactly for \(i\le j+1\), and at \(t=0\) it is strictly negative.
 For one sufficiently small \(\eta\) these signs hold throughout every
 window. For the upper roots choose a rational \(K\) such that
-\(|\Real v_h^0|/\Imag v_h^0<2K\) throughout. With \(\tau\) small the
-same bound holds for \(v_h\) and \(\Imag(e_hv_h)<1/16\), which puts
-\(e_hv_h\) inside \eqref{eq:teardrop}.
+\(|\Real v_i^0|/\Imag v_i^0<2K\) throughout. With \(\tau\) small the
+same bound holds for \(v_i\) and \(\Imag(e_i v_i)<1/16\), which puts
+\(e_i v_i\) in the sector of Figure~\ref{fig:geometry} inside \eqref{eq:teardrop}.
 
 Away from the origin, at \(\tau=0\) the remaining equation is
 \[
@@ -54,102 +60,89 @@ separated from zero for fixed parameters, and still below the axis when
 \(\tau>0\) is sufficiently small. The degree is \(n+s\), exhausting the
 roots and proving Lemma~\ref{lem:poles}.
 
-\subsection{Signed weights}
-Put \(t_h=n+1-h,\ \mu_i=L+1+\ind_{i\in\pas}\).
-For active \(h\), \(\Delta Z_h\) has small strictly positive argument
-when \(\eta>0\) is small, hence \(\Imag((\Delta Z_h)^{-L})\ne0\).
-For a marked \(h\), evaluate the imaginary part of \eqref{eq:pencil}
-at \(a_h\) after removing the real singular term. In
-\(\Imag F'(a_h)/A'(a_h)\), terms from the differentiation of that
-singular term are real. The regular terms with \(i<h\) approach
-\(\Imag\Delta Z_i\), those with \(i>h\) and the tail approach zero.
-Adding \(\Imag Z_0\) gives the nonzero limit \(\eta b_{h-1}\).
-Since \(F(a_h)=a_h A'(a_h)\Delta Z_h\) and
-\(|a_h-a_i|\asymp\tau^{\min(t_h,t_i)}\) for \(i\ne h\), formula
+\subsection{Signed weights}\label{ss:weights}
+For the numerator interpolation, Lemma~\ref{lem:moments} requires
+nonzero weights \(\omega_i=\kappa_i a_i^{Q-k}\) with
+\(|\omega_i/\omega_j|=O(\tau)\) for \(i<j\). We estimate them at
+fixed \(\eta,\gamma\) using \(\beta_i=n+1-i\) and
+\(\mu_\ell=L+1+\ind_{\ell\in\pas}\).
+For active \(i\), \(\Delta Z_i\) has small strictly positive argument
+when \(\eta>0\) is small, hence \(\Imag((\Delta Z_i)^{-L})\ne0\).
+For a marked \(i\) the summand \(\Delta Z_i\,w/(w-a_i)\) of \(G\)
+has real coefficients. Its contribution to \(F=AG\) is a real
+polynomial. Thus on differentiating \(F\) at \(a_i\), only the regular
+part of \(G\) contributes to \(\Imag F'(a_i)/A'(a_i)\). The regular terms with \(\ell<i\) approach
+\(\Imag\Delta Z_\ell\), those with \(\ell>i\) and the tail approach zero.
+Adding \(\Imag Z_0\) gives the nonzero limit \(\eta b_{i-1}\).
+Since \(F(a_i)=a_i A'(a_i)\Delta Z_i\) and
+\(|a_i-a_\ell|\asymp\tau^{\min(\beta_i,\beta_\ell)}\) for \(\ell\ne i\), formula
 \eqref{eq:top} gives
 \[
  \begin{aligned}
- |\kappa_h a_h^{Q-k}|&\asymp\tau^{\alpha_h},\qquad
- \alpha_h=t_h(Q-k+1)-\sum_i\mu_i\min(t_h,t_i),\\
- \alpha_h-\alpha_{h+1}&=Q-k+1-\sum_{i\le h}\mu_i
+ |\kappa_i a_i^{Q-k}|&\asymp\tau^{\alpha_i},\qquad
+ \alpha_i=\beta_i(Q-k+1)-\sum_\ell\mu_\ell\min(\beta_i,\beta_\ell),\\
+ \alpha_i-\alpha_{i+1}&=Q-k+1-\sum_{\ell\le i}\mu_\ell
                   \ \ge\ q_\star-n-k+1\ \ge1 .
  \end{aligned}
 \]
 All implicit constants concern the fixed allocation and fixed
 \(\eta,\gamma\). This proves the scale hypothesis of Lemma~\ref{lem:moments}.
 
-At each inner node \eqref{eq:linear} gives
-\(P_k(a_i)/D_{\mathcal J}(a_i)\to1\).
-For an outer \(j\) the limits of \(\ell_j(a_i)\) agree at all inner
-nodes (one for the innermost outer node, zero otherwise). Consequently
-\(\widetilde\ell_j(a_i)\to-1/(n-k)\). In its zero-mean equation the last
-inner weight dominates, giving
-\[
- \omega_j P_k(a_j)\sim
- \frac{\omega_{n-k}}{n-k}\prod_{l\in\mathcal J}(-a_l)\ne0 .
-\]
-This treats \(k>0\). For \(k=0\) the numerator is a monomial and every
-node is nonzero. Thus \(R(a_j)\ne0\) at every node. The unregularized
-fraction \(R/(BP)\) has the full pole multiplicity prescribed by \(B\)
-before the Hermite subtraction. The moving-root limits use the ratio
-in Lemma~\ref{lem:moments}.
-
 \section{The dominant residue in a window}\label{app:res}
-For an active \(h\) let \(R_h\) denote its moving residue in
-\eqref{eq:form} before adding the logarithmic derivative. At \(v=v_h\),
-factor \(B'P_w\) using \eqref{eq:local}. With the real scales and orders
+For an active \(i\) let \(R_i\) denote its moving residue in
+\eqref{eq:form} before adding the logarithmic derivative. At \(v=v_i\),
+factor \(\widehat B P_w\), where \(\widehat B=B/D_{\mathcal J}\), using \eqref{eq:local}. With the real scales and orders
 in \eqref{eq:orders} this gives the exact identity
 \begin{equation}\label{eq:scaledres}
- \frac{R_h}{\rho_h}
- =\frac{P_k(e_hv)}{D_{\mathcal J}(e_hv)}
-  \frac{v^{d_h}}{(v-c_h)^{l_h}D_h'(v)}
-  \prod_{i<h}\left(1-\frac{c_i\tau^{h-i}}{v}\right)^{-\mu_i'}
-  \prod_{i>h}\left(1-\frac{\tau^{i-h}v}{c_i}\right)^{-\mu_i'} .
+ \frac{R_i}{\rho_i}
+ =\frac{P_k(e_i v)}{D_{\mathcal J}(e_i v)}
+  \frac{v^{d_i}}{(v-c_i)^{l_i}D_i'(v)}
+  \prod_{\ell<i}\left(1-\frac{c_\ell\tau^{i-\ell}}{v}\right)^{-\mu_\ell'}
+  \prod_{\ell>i}\left(1-\frac{\tau^{\ell-i}v}{c_\ell}\right)^{-\mu_\ell'} .
 \end{equation}
-Here the prime acts on \(v\). The exponent of \(\tau\) in
-\(|\rho_h|\) is \(t_h(Q'+1)-\sum_i \mu_i'\min(t_h,t_i)\), since the
-effective multiplicity at \(h\) is \(\mu_h'=l_h+1\).
-The difference of successive exponents is
-\(Q'+1-\sum_{i\le h}\mu_i'\ge q_\star-n+1>0\).
-This also gives \(s_h>0\) by \eqref{eq:orders}. Every smaller
-upper scale disappears after normalization by the largest upper
-\(\rho_h\), with one \(u\)-derivative. In \eqref{eq:scaledres} the first
-factor tends to one by the moment lemma, and both products tend to one.
-Substitution of \(v_h^0\), \(v_h^0-4=4\Delta Z_h/(t-Z_h)\), and
-\(D_h'(v_h)\to Z_h-t\) gives \eqref{eq:limitres}.
+Here \(D_i'(v)=\partial_vD_i(v)\) and
+\(\mu_\ell'=L+1+\ind_{\ell\in\pas}-\ind_{\ell\in\mathcal J}\). On the fixed compact \(u\)-window
+the first factor and both products tend to one in \(C^1(u)\) at fixed
+\(\eta,\gamma\). Substituting \(v_i^0\), \(v_i^0-4=4\Delta Z_i/(t-Z_i)\),
+and \(D_i'(v_i)\to Z_i-t\) yields \eqref{eq:limitres}.
 
-For clarity, set \(\Delta_h=\lambda_h-\lambda_{h-1}>0\).
-After division by \(\rho_h\), multiply the sum of ordinary upper
-residues by \(-4^{\,l_h-d_h}\Delta_h^{l_h}(-\Delta_h)^{s_h}/\delta_j^{d_h}\)
-at a zero end, and by
-\(-4^{\,l_h-d_h}\Delta_h^{l_h-d_h}\delta_j^{s_h}(1+u^2)^{s_h}\)
-at a pole end. The respective limits as \(\tau\downarrow0\) are
-\begin{align*}
- &(u-\ii)^{d_h}\left(\frac{\Delta_h}{\Delta Z_h}\right)^{l_h}
-                   \left(\frac{\Delta_h}{Z_h-t}\right)^{s_h},\\
- &(u+\ii)^{s_h}\left(\frac{\Delta_h}{\Delta Z_h}\right)^{l_h}
-                   \left(\frac{t-Z_{h-1}}{\Delta_h}\right)^{d_h}.
-\end{align*}
-At fixed compact \(u\), the extra factors tend to one with one
-\(u\)-derivative as \(\eta\downarrow0\). The \(\tau\)-limit has thus
-identified how small to take \(\eta\) first. Then choose \(\gamma,K\)
-and finally \(\tau\) so that the inequalities selecting every crossing
-hold simultaneously. By the residue theorem \(J=2\pi\Real\sum R_h\)
-\cite[\S1.10(iv)]{dlmf}. The pole-end factor is positive and smooth,
-so division by it preserves simplicity of each zero.
+For clarity, set \(\Delta_i=\lambda_i-\lambda_{i-1}>0\).
+After division by the dominant \(\rho_i\), multiply the sum of the
+enclosed residues before the logarithmic addition by
+\(-4^{\,l_i-d_i}\Delta_i^{l_i}(-\Delta_i)^{s_i}/\delta_j^{d_i}\)
+for \(i=j+1\), and by
+\(-4^{\,l_i-d_i}\Delta_i^{l_i-d_i}\delta_j^{s_i}(1+u^2)^{s_i}\)
+for \(i=j\). The respective limits as \(\tau\downarrow0\) are
+\begin{equation}\label{eq:multipliers}
+\begin{aligned}
+ &(u-\ii)^{d_i}\left(\frac{\Delta_i}{\Delta Z_i}\right)^{l_i}
+                   \left(\frac{\Delta_i}{Z_i-t}\right)^{s_i},\\
+ &(u+\ii)^{s_i}\left(\frac{\Delta_i}{\Delta Z_i}\right)^{l_i}
+                   \left(\frac{t-Z_{i-1}}{\Delta_i}\right)^{d_i}.
+\end{aligned}
+\end{equation}
+On each fixed compact \(u\)-interval the extra factors tend to one in
+\(C^1(u)\) as \(\eta\downarrow0\). We first choose \(\eta\) from these limiting functions and then, with
+\(\gamma,K\) fixed as in Lemma~\ref{lem:poles}, choose \(\tau\) for
+the approximation in \eqref{eq:scaledres}. The sole \(u\)-dependent real
+multiplier is \((1+u^2)^{s_i}>0\), so division by the multipliers
+preserves simple zeros of the real part.
 
-\section{One real-axis reference and its realization on the chord}\label{app:reference}
-Use the stable denominator in Lemma~\ref{lem:poles} to define
-\[
- \omega_{\rm ref}=
- \left(\frac{R}{B}\sum_{j=0}^{b-1}\frac{t^jA^j}{F^{j+1}}
-      -\frac{\mathcal I}{B}+\ii c\,t^{L-1}\frac{F'}{F}\right)\dd w .
-\]
-The terms of index \(j\le L\) satisfy the same Hermite congruences as
-in \eqref{eq:form}, and \(A^j\) contains \(B\) for \(j\ge L+1\).
-Thus there are no fixed poles. This reference is holomorphic on the
-closed upper half-plane, and its degree in \(t\) is less than \(b\).
-The exact difference is
+\section{Uniform estimates for the real-axis tail and the chord kernel}\label{app:reference}
+The cutoff and the chord approximation in Section~\ref{sec:return}
+must control the derivative with respect to the same input \(t\).
+We give the two estimates used to choose their parameters.
+
+\begin{lemma}\label{lem:tail}
+For the reference differential \eqref{eq:reference}, the
+coefficient of \(\omega-\omega_{\rm ref}\) and its \(t\)-derivative are
+\(O(|w|^{-2})\) at infinity, uniformly for \(t\in T\).
+There is a constant \(C_{\rm tail}\) such that for every \(M>0\) and \(t\in T\)
+the integral of either absolute value over the real tails \(|w|>M\)
+is at most \(2C_{\rm tail}/M\).
+\end{lemma}
+\begin{proof}
+The finite geometric sum and \(P=F-tA\) give
 \begin{equation}\label{eq:tail}
  \frac{\omega-\omega_{\rm ref}}{\dd w}
  =\frac{t^b R A^b}{B F^b P}
@@ -158,48 +151,58 @@ The exact difference is
 At infinity the first term is \(O(|w|^{q_\star-n-(b+1)s})\), which
 is \(O(|w|^{-2})\) by \eqref{eq:tests}. In the second term the
 last fraction equals \(tG'/[G(G-t)]\), of order \(O(|w|^{-s-1})\).
-These bounds hold also for one \(t\)-derivative, uniformly on the compact
-windows. Closing the real axis above shows that the imaginary part of
-the integral of the difference over \(\R\) is \(J\).
-On the real axis take \(A_0/(1+w^2)\) to bound both the difference
-coefficient and its \(t\)-derivative. Each tail integral over \(|w|>M\),
-for the value or the derivative, is bounded in modulus by \(2A_0/M\).
-Thus \(M>16A_0/\mu\) gives \(C^1(T)\) error \(<\mu/8\) with the max norm
-of Section~\ref{sec:return}. Choose such an integer \(M\).
-Thus \(C_M(t)=\Imag\int_{-M}^M\omega_{\rm ref}\) is the promised real
-polynomial of degree \(<b\), and \(S_b\) has a positive minimum on
-\([-1,1]\times T\).
+These bounds hold also for one \(t\)-derivative since \(t\) is bounded
+and \(A/F=O(|w|^{-s})\) at infinity. There are no real poles on \(T\).
+We can therefore bound both coefficients on the real line by
+\(C_{\rm tail}/(1+w^2)\). Integrating this bound over \(|w|>M\) gives the claim.
+\end{proof}
 
-We now show how to read any such polynomial with the chord kernel.
-Write \(f(v)=(1+v^2)^{-1}\), \(\phi_j(v)=(-1)^j f^{(j)}(v)/j!\).
-For sufficiently small rational \(\xi>0\) the matrix
+For the chord write \(f(v)=(1+v^2)^{-1}\) and
+\(\phi_j(v)=(-1)^j f^{(j)}(v)/j!\).
+\begin{lemma}\label{lem:kernel}
+For all sufficiently small \(\xi>0\) the matrix
 \[
  \left(\int_{-1}^1 x^a\phi_j(\xi x)\,\dd x\right)_{0\le a,j<b}
 \]
-is invertible. Indeed, expand in powers of \(\xi\) and use multilinearity
+is invertible. If \(0<\ell\le1/2\) and \(U\) is a polynomial on
+\([-1,1]\), the integrated Taylor remainder
+\[
+ t\ \longmapsto\ \int_{-1}^1 U(x)
+ \left(f(\xi x-\ell t)-\sum_{j=0}^{b-1}(\ell t)^j\phi_j(\xi x)\right)\dd x
+\]
+has \(C^1([-1/2,1/2])\) norm at most \(8(b+1)\|U\|_\infty\ell^b\).
+\end{lemma}
+\begin{proof}
+Expand the matrix entries in powers of \(\xi\) and use multilinearity
 of the determinant. Because repeated powers give identical moment columns, the first possible
 nonzero term has exponent \(b(b-1)/2\).
 Its coefficient is the product of the monomial Gram determinant on
 \([-1,1]\) and \(\det([v^a]\phi_j(v))_{a,j<b}\).
 The Fourier representation
 \(f(v)=\tfrac12\int_\R e^{\ii vy}e^{-|y|}\,\dd y\)
-identifies this last matrix, up to nonzero row and column scalings,
-with the positive definite moment matrix for \(e^{-|y|}\dd y\).
-Fix such a \(\xi\). Expanding \(f(\xi x-\ell t)\) and solving for the
-coefficients of a polynomial \(T_\ell(x)\) of degree \(<b\) matches
-the first \(b\) coefficients of \(\int_{-1}^1 T_\ell f(\xi x-\ell t)\,\dd x\)
-to \(C_M\). The inverse matrix is fixed, so
-\(\|T_\ell\|_\infty=O(\ell^{1-b})\). The partial fractions of \(f\) at
-\(\pm\ii\) give \(|\phi_j(v)|\le1\) for real \(v\). For \(0<\ell\le1/2\),
-\(|t|\le1/2\), the tail and its first derivative are bounded by
-\(8(b+1)\|T_\ell\|_\infty\ell^b\). Choose \(\ell>0\) rational small
-enough, then approximate the finitely many coefficients of \(T_\ell\)
-by rationals to give total error \(<\mu/8\). This last step permits
-\(C_M\) itself to have arbitrary real coefficients.
+gives the entry
+\[
+ [v^a]\phi_j(v)=\frac{(-1)^j\ii^{a+j}}{2a!\,j!}
+                 \int_\R y^{a+j}e^{-|y|}\,\dd y .
+\]
+Removing the nonzero row and column factors leaves the positive
+definite moment matrix for \(e^{-|y|}\dd y\).
+For the remainder, partial fractions at \(\pm\ii\) give
+\(|\phi_j(v)|\le1\) for real \(v\). On the stated interval
+\(|\ell t|\le1/4\). Summing the geometric tail from \(j=b\), and its
+termwise derivative, gives the stated bound after integration in \(x\).
+\end{proof}
 
 \section{Constructing the lens and lifting its edge data}\label{app:lens}
+The two target integrals are now fixed. The bottom edge that approximates
+\(V_b/S_b\) will be a graph on a polynomial curve. Its endpoints lie on
+the straight chord, where the one-form must instead approximate
+\(T_\ell/K_0\) in the oriented integral. We construct these edges before
+lifting the numerator and speed in Proposition~\ref{prop:lens}.
 \subsection{Geometry of the two boundary arcs}\label{ss:physical}
-Choose a short interval \(z=1+\alpha x\), \(|x|\le1,\ 0<\alpha<1/4\).
+In coordinates \(z,Y\) we deform the graph \(Y=z^m\) while keeping its
+endpoints on their common secant. Choose a short interval
+\(z=1+\alpha x\), \(|x|\le1,\ 0<\alpha<1/4\).
 Let \(L_c(z)=lz+c_0\) and \(J_c(z)=j_1z+j_0\) be the secants of
 \(z^m,z^{md}\) at \(1-\alpha,1+\alpha\), respectively. Put
 \begin{equation}\label{eq:curve}
@@ -220,9 +223,9 @@ At \(\theta=0\), \(H=g_0y-y^2\) and
 For small \(\alpha\), then small \(\theta\), the lower boundary \(g_\theta\)
 is strictly convex on the interval. The lens
 \(\Omega=\{-1<x<1,\ g_\theta(x)<y<0\}\) has \(H>0,\Delta>0\).
-Throughout the chord interval, convexity gives \(P_c(z^m)\le G_c(z)\).
-Since \(P_c'\ge1\) on the positive branch, \(\phi_\theta\ge z^m\). This also gives
-\(0\le\phi_\theta-z^m\le\theta\max(J_c-z^{md})\).
+The secant estimate in the proof of Proposition~\ref{prop:lens},
+applied to \eqref{eq:curve}--\eqref{eq:lens}, places the whole lens
+above \(Y=z^m\).
 
 At \(\theta=0\), \(g_0'\) is strictly increasing on the whole line,
 since \(g_0''=2(1+\alpha x)^{m-2}\). The two zeros of \(g_0\) are
@@ -245,73 +248,85 @@ curved edge as \((P_c'A_*+G_c'B_*)\,\dd x/P_c'\). The denominator tends
 to one. The numerator gains useful powers from \emph{both} components.
 
 \begin{lemma}\label{lem:trace}
-For \(P\ge m-1\) and degree at most \(P\) in each component, the
+For an integer \(p'\ge m-1\) and degree at most \(p'\) in each component, the
 limiting trace numerators as \(\theta\downarrow0\) include the monomials
 \(z^{a+mj}\) given by
 \[
  \begin{array}{ll}
- 0\le a\le m-2, & j\in[0,P-a]\ \cup\ [d,P-a+d-1],\\
- a=m-1, &0\le j\le P .
+ 0\le a\le m-2, & j\in[0,p'-a]\ \cup\ [d,p'-a+d-1],\\
+ a=m-1, &0\le j\le p' .
  \end{array}
 \]
-The indices are integers. There are \(T_d(P)\) distinct powers.
-Given a polynomial in \(x\) of degree \(<T_d(P)\) and a uniform error
-tolerance on \([-1,1]\), one can first choose \(\alpha\) small and then
-\(\theta\) small at fixed \(\alpha\) so that a linear combination
-of the traces approximates that polynomial within the tolerance.
+The indices are integers. There are \(T_d(p')\) distinct powers.
+Fix a polynomial \(\psi(x)\) of degree \(<T_d(p')\) and a tolerance
+\(\delta>0\). The representatives may depend on \(\theta\) at fixed
+spatial degree. For every sufficiently small \(\alpha>0\) and then every sufficiently
+small \(\theta>0\) depending on \(\alpha\), a linear combination of
+the traces approximates \(\psi\) within \(\delta\) uniformly on \([-1,1]\).
 \end{lemma}
 \begin{proof}
 For the first interval take \(A_*=z^aY^j,\ B_*=0\).
 For \(a=m-1\) use \(A_*=0,\ B_*=Y^j/m\).
 For the shifted interval set \(V_*=z^aY^j,\ M_1=zV_*,\
-U_1=YV_*\), \(0\le j\le P-a-1\).
-Replacing \(z^m\) by \(P_c-\theta J_c\) on the curve gives
-\[
- (G_c'M_1-mP_c'U_1)/\theta
- \equiv m(1-d)z^aY^{j+d}+C_{\rm low}\pmod{f_c},\qquad
- C_{\rm low}=(1-m)j_1M_1-mj_0V_* .
-\]
-For \(d>1\), set \(A_*=(-mU_1/\theta-C_{\rm low})/[m(1-d)]\)
+U_1=YV_*\), \(0\le j\le p'-a-1\).
+Substitution of \(z^m=P_c-\theta J_c\) on the curve gives the
+identity in the proof of Proposition~\ref{prop:lens}, with
+\(C_{\rm low}=(1-m)j_1M_1-mj_0V_*\). For \(d>1\) take \(A_*=(-mU_1/\theta-C_{\rm low})/[m(1-d)]\)
 and \(B_*=M_1/[\theta m(1-d)]\). The resulting numerator differs from
 \(z^aY^{j+d}\) on the curve by
 \(-\theta dY^{d-1}C_{\rm low}/[m(1-d)]\).
-The component degrees are at most \(P\), even though their coefficients
+The component degrees are at most \(p'\), even though their coefficients
 can grow as \(1/\theta\). For \(d=1\) the shifted powers are already
 in the first interval.
 
 Since \(0\le a<m\), different pairs give different limiting powers.
-Filling the gaps between the intervals would give \(W_d(P)\) powers.
-For each \(0\le a\le m-2\) subtract \((a+d-P-1)_+\) missing powers.
-Since \(d\le m\) and \(P\ge m-1\), the term for \(a=0\) vanishes.
-The positive gaps therefore run from \(1\) to \(t_P\), with an empty
-sum when \(t_P=0\). Their sum is \(t_P(t_P+1)/2\).
-For the resulting \(T'=T_d(P)\) exponents \(e\)
-the Taylor coefficients at \(z=1\) have matrix
-\((\binom ej)_{0\le j<T',\,e}\), invertible by the Vandermonde determinant.
-For a target \(\psi(x)\) of degree \(a_0<T'\), match the jet
-of \(\psi((z-1)/\alpha)\) through order \(T'-1\). The weights are
-\(O(\alpha^{-a_0})\). On the short arc the unmatched Taylor terms are
-\(O(\alpha^{T'-a_0})\). At fixed \(\alpha\) the exact congruences above and \(P_c'\to1\)
-give the desired trace approximation on the actual arc for small \(\theta\). With rational input all representatives
-and jet interpolation coefficients can be rational.
+Filling the gaps between the intervals would give \(W_d(p')\) powers.
+For each \(0\le a\le m-2\) subtract \((a+d-p'-1)_+\) missing powers.
+Since \(d\le m\) and \(p'\ge m-1\), the term for \(a=0\) vanishes.
+The positive gaps therefore run from \(1\) to \(t_{p'}\), with an empty
+sum when \(t_{p'}=0\). Their sum is \(t_{p'}(t_{p'}+1)/2\).
+For the resulting \(T'=T_d(p')\) exponents \(e\), the determinant of
+\((\binom ej)_{0\le j<T',\,e}\) is a Vandermonde determinant divided by
+\(\prod_{j<T'}j!\), hence is nonzero. Solving for the coefficients of
+the jet of \(\psi((z-1)/\alpha)\) gives weights \(O(\alpha^{-a_0})\)
+when \(\deg\psi=a_0<T'\). Each unmatched term of order \(j\ge T'\)
+on the short interval is \(O(\alpha^{j-a_0})\), and there are finitely
+many. At fixed \(\alpha\) the representative numerators converge uniformly
+to their powers as \(\theta\downarrow0\), and \(P_c'\to1\) on the arc. With rational data the linear system
+and the representatives above have rational coefficients.
 \end{proof}
 
-Apply the lemma to the coefficients \(M V_i(Mx)\) of \(V_b\) at budgets
-\(p_i\). In the physical coordinates \eqref{eq:lens} the components are
-\(a_i^*=A_i+lB_i,\ b_i^*=\beta B_i/\alpha\) after affine substitution.
-Write \(a^*=\sum a_i^* t^i,\ b^*=\sum b_i^*t^i\). There are finitely
-many blocks. The same \(\alpha,\theta\) realize all their prescribed
-errors and hence control one input derivative as well.
+In the physical coordinates \eqref{eq:lens}, let \(l=L_c'\) be the
+slope of the secant of \(z^m\). The lifted coefficients \(A_i,B_i\)
+then give \(a_i^*=A_i+lB_i,\ b_i^*=\beta B_i/\alpha\), since
+\(\dd Y/\alpha=l\,\dd x+(\beta/\alpha)\,\dd y\).
+Equation~\eqref{eq:planeform} uses \(a^*=\sum_i a_i^*t^i\) and
+\(b^*=\sum_i b_i^*t^i\).
 
 \subsection{A speed positive on the required region}\label{ss:speed}
-On \(Y=z^m\) we first lift the three coefficients of the quadratic form
-\(|u_0F(Mx)-u_1A(Mx)|^2\) in \(u_0,u_1\). The degrees in \(x\) are
-at most \(J_i\), and the initial spatial budgets are \(r_i-1\).
-On block \(i\), for each integer \(0\le j<r_i\) take the longest
-even-length prefix of \(a=0,\ldots,\min(m,r_i-j)-1\) and list
-\(e=mj+a\). Append \(m(r_i-1)\) once at the end. The full block
-lengths are \(m,\ldots,m,m-1,\ldots,1\). Exactly \(m/2\) odd lengths
-lose one entry each. Hence the list has \(L_i+1\) elements,
+Both speed constructions use the same majorant on the whole graph
+\(Y=z^m\). It controls negative \(z\) for plane positivity, while the
+closed lens itself lies over \(1-\alpha\le z\le1+\alpha\).
+
+\begin{lemma}\label{lem:majorant}
+Suppose \(r_i=r+(2-i)E\), \(J_i=2n+(2-i)s\) and
+\(J_i+2\le L_i=mr_i-m^2/2\) for \(i=0,1,2\), with \(m,r\) even,
+\(m\ge2\) and \(r\ge\nu m\). The coefficients of
+\(|u_0F(Mx)-u_1A(Mx)|^2\) admit planar lifts of degree at most \(r_i-1\)
+whose quadratic form majorizes the target on \(Y=z^m\) for every real
+\(z,u_0,u_1\). On \(|x|\le1\) the coefficient errors on the graph
+are \(O(\alpha^{L_i-J_i})\).
+\end{lemma}
+\begin{proof}
+For the \(i\)th coefficient, \(0\le i\le2\), list the exponents \(e=mj+a\) in increasing order, where
+\[
+ 0\le j<r_i,\qquad
+ 0\le a<2\left\lfloor\frac{\min(m,r_i-j)}{2}\right\rfloor .
+\]
+Append \(m(r_i-1)\) once at the end. For each \(j\) the unrounded length is \(\min(m,r_i-j)\).
+These lengths run through \(m,\ldots,m,m-1,\ldots,1\).
+Rounding to even length removes one entry from each of the \(m/2\)
+odd lengths. Hence the list has \(L_i+1\) elements,
 \(L_i=mr_i-m^2/2\) even, with alternating parity from even to even.
 Every power has the planar representative \(z^aY^j\).
 
@@ -319,11 +334,14 @@ For \(i=0,2\) form
 \[
  \mathcal B_i(z)=L_i!\sum_e \frac{z^e}{\prod_{e'\ne e}(e-e')}.
 \]
-Lagrange interpolation on the exponents applied to their falling
-factorials gives
+Since \(\left.(\dd/\dd z)^j z^e\right|_{z=1}=(e)_j\), the falling
+factorial of order \(j\), Lagrange interpolation on the exponents gives
 \(\mathcal B_i(z)=(z-1)^{L_i}+O((z-1)^{L_i+1})\). The coefficients
-alternate, starting positive. Descartes' rule exhausts the positive
-zeros at 1. On the negative axis every term is positive by parity, and \(\mathcal B_i(0)>0\). On the first \(L_i\) exponents interpolate
+alternate, starting positive. Their \(L_i\) sign changes allow at most
+\(L_i\) positive roots counted with multiplicity by Descartes' rule.
+The zero at \(1\) already has multiplicity \(L_i\). Since \(L_i\) is
+even, the polynomial is positive at every other positive \(z\).
+On the negative axis each term is positive by parity, and \(\mathcal B_i(0)>0\). For each \(i=0,1,2\), interpolate on the first \(L_i\) exponents
 each \((z-1)^j,\ j\le J_i\), through order \(L_i-1\) at 1. The difference
 vanishes there to order \(L_i\) and has degree less than \(m(r_i-1)\).
 For \(i=0,2\) its absolute value is bounded on the line by a constant
@@ -340,68 +358,58 @@ The resulting planar quadratic form \(\mathcal Q\) majorizes the target there.
 On the short arc the coefficient errors are
 \(O(\alpha^{L_i-J_i})=O(\alpha^2)\), since \(L_i\ge J_i+2\).
 
-With \(R_0=1+x^2+Y^2\), extend \(\mathcal Q\) to
-\begin{equation}\label{eq:speed}
- S_*=\mathcal Q+\rho(R_0^{r_0/2}u_0^2+R_0^{r/2}u_1^2)
-            +C_1(Y-z^m)^\nu(u_0^2+u_1^2).
-\end{equation}
-Both diagonal radial exponents are integers. Indeed \(m,r,D_e\) are even.
-For \(v=\max(1,|x|,|Y|)\) the degree reserve of one gives
-\(|\mathcal Q|\le C'v^{-1}(v^{r_0}u_0^2+v^ru_1^2)\), using
-\(2r_1=r_0+r\) for the mixed term. For fixed \(\rho>0\) the radial
-part dominates \(\mathcal Q\) outside a box. Inside the box, for
-\(u_0^2+u_1^2=1\), the vertical derivative of \(\mathcal Q\) is bounded along
-the segments to \(Y=z^m\), so \(\mathcal Q\ge-C''|Y-z^m|\).
-For \(\nu=2\) a sufficiently large \(C_1\) makes the form positive by
-completing the square with the radial lower bound \(\rho\). For \(\nu=1\)
-take \(C_1>C''\) on \(Y\ge z^m\). The added gap term is nonnegative
-on the same region outside the box. The lens is in this region by
-Appendix~\ref{ss:physical}. The gap term fits both diagonal budgets
-because \(\nu m\le r\). On the curved edge, after fixing
-\(\alpha,\rho,C_1\), the passage to \(\theta>0\) perturbs the speed by
-\(O(\theta)\), also in \(C^1(T)\) at \((u_0,u_1)=(1,t)\).
-Thus its edge trace is as close to \(S_b\) as needed by taking small
-\(\alpha,\rho\), choosing the extension constant, and then reducing
-\(\theta\). All constants entering polynomials may be taken rational.
+\end{proof}
 
-\subsection{Reading the chord in the same field}
-In the following formulas substitute the affine \(Y\) of \eqref{eq:lens}
-in the lifted coefficients. With \(\Lambda>0\) set
-\begin{equation}\label{eq:planeform}
- \begin{aligned}
- S^\flat&=S_*(x,Y;1,t)+\Lambda\Delta^\nu K_0(x,t),\\
- A^\flat&=a^*(x,y,t)+\Lambda\Delta^\nu T_\ell(x),\qquad
- B^\flat=b^*(x,y,t).
- \end{aligned}
-\end{equation}
-On the plane for \(\nu=2\), or the closed lens for \(\nu=1\), the
-added term in the speed is nonnegative. The bottom trace of
-\(\omega^\flat\) can approximate \(V_b/S_b\,\dd x\) with integral error
-\(<\mu/8\) in \(C^1(T)\), by the positive minimum of \(S_b\), the trace
-lemma and \eqref{eq:speed}. On the bottom the terms in \(\Lambda\)
-vanish identically. On the open chord \(\Delta>0\) and \(\dd y=0\).
-There the integrand tends to \(T_\ell/K_0\) with one \(t\)-derivative
-as \(\Lambda\to\infty\). On the full chord put
-\(S_c(x,t)=S_*(x,L_c(1+\alpha x);1,t)>0\) and
-\(\lambda=\Lambda\Delta^\nu K_0/S^\flat\in[0,1]\). There the integrand is
-\((1-\lambda)a^*(x,0,t)/S_c+\lambda T_\ell/K_0\), and
+For the radial terms of \eqref{eq:speed}, put \(v=\max(1,|x|,|Y|)\).
+Each coefficient of \(\mathcal Q\) has one spatial degree in reserve.
+Bounding the mixed term by the two diagonal terms via \(2r_1=r_0+r\)
+gives
 \[
+ |\mathcal Q|\le C'v^{-1}(v^{r_0}u_0^2+v^ru_1^2).
+\]
+This fixes a box outside which the radial terms dominate for a given
+\(\rho>0\). Over that box the vertical segments from \(Y\) to \(z^m\)
+form a bounded set. For \(u_0^2+u_1^2=1\) and a common \(C\) we have
+\begin{equation}\label{eq:box}
+ |\mathcal Q(x,Y;u)-\mathcal Q(x,z^m;u)|
+ \le |Y-z^m|\sup_{\text{segments},\,|u|=1}|\partial_Y\mathcal Q|
+ \le C|Y-z^m|.
+\end{equation}
+
+\subsection{The chord endpoint estimate}\label{ss:chord}
+The quotient in \eqref{eq:planeform} need only converge in the chord
+integral. Put \(S_c(x,t)=S_*(x,L_c(1+\alpha x);1,t)>0\) and
+write \(S^\flat(x,0,t)=S_c+\Lambda\Delta(x,0)^\nu K_0\).
+Thus \(\lambda=\Lambda\Delta(x,0)^\nu K_0/S^\flat(x,0,t)\in[0,1]\).
+The forward integrand is
+\((1-\lambda)a^*(x,0,t)/S_c+\lambda T_\ell/K_0\), with
+\begin{equation}\label{eq:chordweight}
  \partial_t\lambda=\lambda(1-\lambda)\,
              (\partial_t\log K_0-\partial_t\log S_c).
-\]
-Both positive denominators have a positive minimum on \([-1,1]\times T\).
-This identity bounds both summands and their \(t\)-derivatives uniformly
-in \(\Lambda\), including at the endpoints. Two end segments of length
-\(\delta\) therefore contribute \(O(\delta)\) in \(C^1(T)\). On the
-remaining segment the convergence is uniform with one derivative.
-Choose \(\delta\) small, then one rational \(\Lambda\) large enough
-for error \(<\mu/8\).
-The chord runs from right to left. Adding the two edge errors to the
-tail and chord-kernel errors in Appendix~\ref{app:reference} yields
-the boundary estimate of Proposition~\ref{prop:lens}.
+\end{equation}
+The two denominators \(S_c,K_0\) have positive minima on \([-1,1]\times T\).
+The identity bounds the integrand and its \(t\)-derivative uniformly
+in \(\Lambda\). Two end segments of length \(\delta\) contribute
+\(O(\delta)\) in \(C^1(T)\). On the remaining segment
+\(\inf\Delta>0\), so \(\lambda\to1\) and \(\partial_t\lambda\to0\)
+uniformly. Choose \(\delta\) small, then one rational \(\Lambda\)
+large enough for error \(<\mu/8\).
 
-\section{Exact spatial degree and the equilibria}\label{app:degree}
-\subsection{Degree after energy substitution}
+\section{Leading terms and directions of the drift at infinity}\label{app:degree}
+The choice of perturbation in Section~\ref{sec:return} uses two
+properties of the unperturbed field. The first concerns its degree
+after energy substitution. The second bounds the directions of the
+Hamiltonian field outside a sufficiently large disk when the speed is
+positive on the whole plane.
+
+\begin{lemma}\label{lem:degrees}
+For either positivity domain and any fixed \(\sigma>0\), substitution
+of \(t=H/\sigma\) in \eqref{eq:planeform} gives \(\deg S=d_S=D_e-m\),
+degree \(D_e\) in each component of \(X_0\), and \(\deg Z_{\rm raw}\le p\).
+If \(\nu=2\), then \(S(x,y)\ge c'|(x,y)|^{d_S}\) outside a disk for
+some \(c'>0\).
+\end{lemma}
+\begin{proof}
 The highest homogeneous part of \(H\) is
 \[
  H_E=\frac{y}{\beta}
@@ -423,17 +431,31 @@ For the raw perturbation
  Z_{\rm raw}=( -B^\flat,A^\flat)|_{t=H/\sigma}
 \]
 each lifted block has degree at most \(p_i+iE=p\) and the chord numerator
-has degree at most \(\nu m+b-1=p\). In particular the choice of a small
-\(\sigma\) affects only the coefficients and subsequent perturbation
-thresholds.
+has degree at most \(\nu m+b-1=p\).
 
-\subsection{A globally positive speed}
+For \(\nu=2\) the degree-\(d_S\) part of \(S\) is bounded below on the
+unit circle by the positive radial constant-block form. The quadratic
+block contributes the square of \(H_E/\sigma\) times a nonnegative
+top form coming from the radial term and, in case \(r=2m\), the leading
+squares from the gap and the chord. This gives the lower bound for \(S\).
+\end{proof}
+
+For the global construction we need the following information about
+\(H\) itself, independently of the perturbation size.
+\begin{lemma}\label{lem:directions}
+When \(\nu=2\) and \(\theta>0\) is sufficiently small, the only critical
+points of \(H\) in the plane are the maximum inside the lens and the two
+saddles at the chord endpoints. All three are nondegenerate.
+For \(a\in\{m-1,m+1\}\), outside a sufficiently large disk the unit
+directions of \(V_H=(H_y,-H_x)\) and \(\mathcal L_a=(-y^a,-x^a)\)
+stay uniformly away from being opposite.
+\end{lemma}
+\begin{proof}
 Here \(d=m-1\) is odd and \(P_c'\ge1\). We first exclude critical points
 of \(H\) far from the lens. On \(y=0\) they are the intersections
-\(P_c(L_c)=G_c\). As \(\theta\to0\) this polynomial tends to
-\(L_c-z^m\) without loss of degree. Strict convexity makes the two real roots of the limit simple.
-They are fixed endpoints for every \(\theta\), and the remaining roots
-stay away from the real axis for small \(\theta\). Off the chord the
+\(P_c(L_c(z))=G_c(z)\). For fixed \(\alpha\), both secants are affine and \(d=m-1\), so
+\(P_c(L_c(z))-G_c(z)=-z^m+O(1+|z|^{m-1})\) uniformly for
+small \(\theta\). All real chord roots thus stay bounded. Off the chord the
 critical equations from \eqref{eq:lens} are
 \begin{equation}\label{eq:crit}
  G_c'=lP_c',\qquad Y+P_c/P_c'=L_c+G_c/P_c'.
@@ -443,22 +465,16 @@ small \(\theta\), by the leading monomials at infinity and a compact
 bound elsewhere. Since \(P_c/P_c'\) has the sign of \(Y\),
 \eqref{eq:crit} gives \(|Y|\le C'(1+|z|)\). The first equation then
 requires \(|z|^{m-1}=O(1+|z|^{m-2})\), precluding escape to infinity.
-The compact continuation in Appendix~\ref{ss:physical}, applied on the
-resulting compact set, gives precisely the three critical points.
+All candidate critical points therefore lie in one compact set for
+small \(\theta\). At \(\theta=0\), strict convexity of \(z^m\) gives
+exactly the two simple chord intersections, and strict increase of
+\(g_0'\) gives the unique interior critical point, as in
+Section~\ref{ss:physical}. On the compact set \(H_\theta\to H_0\) in
+\(C^2\), where the subscript indicates the value of the deformation
+parameter. Nondegeneracy continues these three points uniquely, and
+\(|\nabla H_0|\) has a positive minimum off their neighborhoods.
 
-For \(\nu=2\) the degree-\(d_S\) part of \(S\) is bounded below on the
-unit circle by the positive radial constant-block form. The quadratic
-block contributes the square of \(H_E/\sigma\) times a nonnegative
-top form coming from the radial term and, in case \(r=2m\), the leading
-squares from the gap and the chord. Thus outside a large disk
-\(S\ge c'|(x,y)|^{d_S}\).
-Let \(a=p-d_S\in\{m-1,m+1\}\) and put \(\mathcal L_a=(-y^a,-x^a)\).
-Add \(C_2 S \mathcal L_a\) to \(Z_{\rm raw}\), with \(C_2>0\) rational. Its increment in
-the first variation is the integral of the exact form
-\(C_2(-x^a\dd x+y^a\dd y)\).
-
-The directions of \(V_H=(H_y,-H_x)\) and \(\mathcal L_a\) stay uniformly away
-from antiparallelism at infinity. To see this, take any sequence leaving
+To estimate the directions, take any sequence leaving
 compact sets and pass to a limiting slope. If \(y/x\to v\) is finite,
 the leading directions are parallel respectively to \((1,-mv)\) and
 \((v^a,1)\). Their determinant \(1+mv^{a+1}>0\) excludes collinearity.
@@ -471,67 +487,31 @@ Now \(Y\sim\beta y\), and \(P_c+(Y-L_c)P_c'\) has the sign of \(y\)
 and magnitude comparable to \(|y|(1+\theta|y|^{m-2})\).
 For \(y\to-\infty\), \(G_c\) is bounded below, so \(H_y>0\),
 while \(\mathcal L_a\) points asymptotically to the right. For \(y\to+\infty\),
-\(\mathcal L_a\) points to the left. An opposing horizontal limit would require \(H_y>0\). In that case \(|x|\to\infty\) and \(P_c'=O(|x|^m/y)=o(|x|^{m-1})\).
+\(\mathcal L_a\) points to the left. An opposing horizontal limit would require \(H_y>0\). Then \(G_c>P_c+(Y-L_c)P_c'\ge\beta yP_c'\)
+eventually, since \(Y\sim\beta y>0\). As \(P_c'\ge1\) and
+\(G_c=O(1+|x|^m)\), this forces \(|x|\to\infty\) and
+\(P_c'=O(|x|^m/y)=o(|x|^{m-1})\).
 Consequently \(|H_x|\ge c''y|x|^{m-1}\), whereas \(H_y=O(|x|^m)\).
 The direction cannot approach the positive horizontal axis.
 This proves the required angular separation by compactness of directions.
-
-Since \(|Z_{\rm raw}|/S=O(|(x,y)|^a)\) and \(|\mathcal L_a|\) is bounded below by a
-positive multiple of this power, choose \(C_2\) so the direction of
-\(C_2\mathcal L_a+Z_{\rm raw}/S\) is uniformly close to that of \(\mathcal L_a\) outside the
-disk. For every positive \(\eps\) it cannot cancel \(V_H\) there.
-In the disk the three nondegenerate zeros of \(X_0\) persist uniquely
-and the complement of their neighborhoods is bounded away from zero
-for small \(\eps\). Choose \(h_{\rm out}>0\) below all energies in the
-selected annuli. The regular oval disk \(\overline{\Omega_{h_{\rm out}}}
-\subset\Omega\) contains those annuli in its interior. Both saddle
-neighborhoods can be taken outside the disk.
-At even degree the drift has degree \(D\), with \(p=D-1\).
-At odd degree the correction has degree \(p=D\). At most one value of
-\(C_2\) cancels its leading form with that of \(Z_{\rm raw}\), and we avoid it.
-This proves exact degree and the three-equilibrium conclusion.
-
-\subsection{Positivity on the closed lens}
-Choose an outer oval disk \(\overline{\Omega_{h_{\rm out}}}\) as above.
-Compact continuation gives just one equilibrium there for small \(\eps\). The two saddles continue outside
-the disk. Each selected cycle lies inside the disk and winds once
-around its continued inner equilibrium by Section~\ref{sec:return}.
-Jordan separation therefore puts exactly this equilibrium inside each
-cycle. For odd degree add \(C_2 S \mathcal L_{m+1}\) to \(Z_{\rm raw}\). Its contribution
-to the first variation is exact, and its degree-\(D\) form is nonzero
-for \(C_2\ne0\). Choose \(C_2>0\) rational avoiding the at most one
-value at which the degree-\(D\) form of the sum vanishes.
-At even degree take \(Z_{\rm raw}\) initially. The degree-\(D\) drift term persists
-on a sufficiently short interval of perturbation parameters.
-
-Finally choose small rational constants added to the two perturbing
-components so the resulting \(Z^x,Z^y\) are coprime over \(\mathbb C[x,y]\).
-Choose the first constant to give a nonzero polynomial. Each of its finitely
-many irreducible factors excludes at most one value of the second constant. On compact regular energy intervals the corresponding change
-of \(\mathcal M\) is as small in \(C^1\) as desired. Preserve all the
-simple zeros obtained in Section~\ref{sec:return}. The endpoint signs imply \(H_xZ^x+H_yZ^y\not\equiv0\), since an identically
-zero polynomial would make \(Z^y\,\dd x-Z^x\,\dd y\) vanish on the
-unperturbed flow. Any common irreducible factor of the two equilibrium
-equations \(S H_y+\eps Z^x=0,\ -S H_x+\eps Z^y=0\) for \(\eps\ne0\)
-divides this fixed polynomial, by taking their scalar product with
-\(\nabla H\). No factor can occur at two distinct parameters, since it
-would divide both \(Z^x\) and \(Z^y\). After reducing the positive threshold
-below the finitely many positive exceptions, B\'ezout's theorem bounds
-the number of affine complex intersection points, hence also of real
-equilibria, by \(D^2\). Together with the three located equilibria this
-gives exactly the qualification in Theorem~\ref{th:main}. The parameters
-in both polynomial fields have now been chosen rationally.
-Every real \(0<\eps<\eps_0\) with \(\eps_0\) as in \eqref{eq:epsilon}
-works for that pair of fields.
+\end{proof}
 
 \section{Comparison of the degree allocations}\label{app:bounds}
-For every finite admissible allocation,
+The polynomial value \(F_3(5/28)=263993/39337984\) lies below the
+strict maximum of \eqref{eq:quartic}. We bound the limiting counts for
+the capped node rule with \(L=2,3\) and for moment cancellation with
+\(L=4\) strictly below this value. For every finite admissible allocation,
 \(p_{L+1}=p-(L+1)(m+1)\ge m-1\) and \(p\le D\) give
 \(D\ge(L+2)m+L\), hence \(z<1/(L+2)\). Also
 \(r=D_e-3m-2\le D-3m-2\) gives \(n_{\max}/D^2<a(z)\).
 We use the closed intervals for the limiting comparisons below.
+Recall that \(v=n/D^2,\ u=k/D^2\), and that
+\(w=z+z^2/2,\ a=z(1-7z/2)/2\) are the limiting normalized
+constant-term capacity and maximum node count. In each family we use
+these quantities in \(G_L(z,v,u)\) from \eqref{eq:continuous}.
 
-For the uniform line in \eqref{eq:integer}, \(u=0\).
+With the capped node count \(n=\min(n_{\max},\lfloor T_f/2\rfloor)\),
+\(k=0\), so \(u=0\).
 When \(L=2\), \(0\le z\le1/4\) and the limiting count is bounded by
 \[
  F_2(z)=a(w-a/4)=z^2(2-7z)(14+15z)/64 .
@@ -539,14 +519,16 @@ When \(L=2\), \(0\le z\le1/4\) and the limiting count is bounded by
 Indeed \(v\le n_{\max}/D^2<a(z)\) for every finite allocation,
 and \(v(w-v/4)\) is increasing on \([0,a(z)]\). For \(L=3\) the limit of the node budget is
 \(v=a-(6z-1)_+^2/4+O(D^{-1})\), since it is the smaller of the speed
-and last trace budgets. On \([0,1/6]\) the leading term increases to
-\(545/82944\), by the calculation before \eqref{eq:quartic}.
-On \([1/6,1/5]\) it equals
+and last trace budgets. On \([0,1/6]\) the leading term
+\(a(w+a/4)=z^2(2-7z)(18+z)/64\) increases to its value \(545/82944\)
+at \(z=1/6\).
+On \([1/6,1/5]\), substituting \(v=a-(6z-1)^2/4\) into the limiting
+capped count \(G_3(z,v,0)=v(w+v/4)\) gives
 \[
  F_{\rm u}(z)=(35z^2-30z+1)(43z^2-14z+1)/64 .
 \]
 
-In the moment line with \(L=4\), feasibility requires \(z\le1/6\).
+For moment cancellation with \(L=4\), feasibility requires \(z\le1/6\).
 The last trace budget gives \(u=z^2+(7z-1)_+^2/2+O(D^{-1})\).
 Substituting in \(G_4\) gives the two leading polynomials
 \[
@@ -576,7 +558,11 @@ Difference \(f\)&Interval&Left signs&Right signs\\
 \end{tabular}
 \end{center}
 Sturm's theorem gives strict positivity throughout each indicated
-interval. All these upper bounds and \(545/82944\) are less than
-\(263993/39337984\), already attained as a leading coefficient by
-the triple multiplicity at \(5/28\). This proves the comparisons
-used in Section~\ref{sec:budget}.
+interval. Including the endpoint value for the lower \(L=3\) branch,
+the three competing families therefore have limiting counts bounded
+above by the left side of
+\begin{equation}\label{eq:competitors}
+ \max\left\{\frac{13}{2000},\frac{545}{82944},
+            \frac{66342517}{10^{10}},\frac{331}{50000}\right\}
+ <F_3(5/28)<\Cstar .
+\end{equation}
