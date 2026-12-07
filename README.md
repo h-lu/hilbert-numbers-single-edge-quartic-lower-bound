@@ -2,7 +2,9 @@
 
 **Haibo Lu · Shanghai Institute of Technology**
 
-**Current manuscript: v1.0.0 (22 pages).** [Read the paper](paper.pdf) · [Download the source and certificates](artifacts/waterdrop-source.tar.gz).
+[GitHub paper snapshot (PDF, 22 pages)](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24818843) · [Lean 4 formalization](formalization/README.md) · [Source and certificates](artifacts/waterdrop-source.tar.gz)
+
+**Waterdrop construction:** one curved polynomial edge gives a quartic lower bound for nested hyperbolic limit cycles that all enclose the same equilibrium. Theorem 1.1 is checked in Lean 4.
 
 For each integer $D\ge12$, the paper gives rational polynomial fields $X_0,Z$ and one threshold for each constructed pair. Every sufficiently small positive $\varepsilon$ gives a field $X_0+\varepsilon Z$ of exact degree $D$ with a nest of hyperbolic limit cycles. Every selected cycle encloses the same single equilibrium.
 
