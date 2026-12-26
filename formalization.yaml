@@ -1,0 +1,117 @@
+version: "v0.4"
+project:
+  name: "A quartic lower bound for nested hyperbolic limit cycles from a single polynomial edge"
+  description: >-
+    For every integer D ≥ 12, each of two constructions fixes a rational polynomial
+    Hamiltonian, a rational polynomial speed and one rational polynomial perturbation.
+    All sufficiently small positive real perturbation parameters give a planar field
+    of exact degree D with at least Nν(D) nested hyperbolic limit cycles tending to
+    distinct regular ovals. Each selected cycle encloses the same single equilibrium.
+    With speed positive on the plane, the only other equilibria are two exterior
+    saddles. With speed positive on the closed period lens there are two exterior
+    saddles and between three and D² equilibria in total. The formalization verifies
+    that both integer maxima have the same exact algebraic leading coefficient
+    C⋆ in C⋆D⁴ + O(D³). It also proves that the first-return criterion gives
+    isolated periodic orbits.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.DS"]
+  msc2020: ["34C07", "34C05", "37C27"]
+sources:
+  - title: "A quartic lower bound for nested hyperbolic limit cycles from a single polynomial edge"
+    authors: ["Haibo Lu"]
+    id: "https://doi.org/10.5281/zenodo.24818843"
+    type: paper
+    location: "Theorem 1.1, (1.1), (4.4) and (5.1)–(5.4), 22-page edition in paper.pdf"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    note: >-
+      The original target was taken from the 17-page edition at
+      https://doi.org/10.5281/zenodo.24778732. Both editions have identical
+      TeX for the main theorem, the cubic and quartic, the row count and
+      the maximum. CROSSWALK.md records the revisions and change of numbering.
+  - title: "A quartic lower bound for Hilbert numbers via nested limit cycles"
+    authors: ["Haibo Lu", "Mingkang Ni", "Limeng Wu"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.24739282"
+    location: "Theorem 1.1 and Lemma 2.1"
+    relationship: background
+    note: "The two-curve construction is discussed in §1. Its Lean tools are credited separately."
+  - title: "A quartic lower bound for the Hilbert number"
+    authors: ["Erik Lundberg"]
+    type: paper
+    id: "https://arxiv.org/abs/2612.01169v1"
+    location: "Theorem 1 and §3"
+    relationship: background
+    note: "The introduction compares the moving disk root, polynomial shear and equilibrium conditions."
+related_formalizations:
+  - id: "https://github.com/h-lu/hilbert-numbers-single-edge-quartic-lower-bound/tree/809b2aa90d4c921990599f9c3944183c4d275117/formalization"
+    relationship: builds-on
+    note: "The substantive Waterdrop development in this repository. The module port retains its proofs and original main statement."
+  - id: "https://github.com/h-lu/hilbert-numbers-quartic-lower-bound/tree/73b99b9b0e9de810eb5eb2ce2385637cd2f86519/formalization"
+    relationship: builds-on
+    note: "Root continuation, first returns, winding, clocks and nesting, including the existing Lean 4.36 compatibility patch."
+  - id: "https://github.com/AscendFoam/hilbert16-power-lower-bound-lean/tree/45c42d03ac134216ecc9f448831e73edfd129331"
+    relationship: adapts
+    note: "The imported ODE, calculus and Floquet modules use the companion patch and module visibility adjustments."
+  - id: "https://github.com/h-lu/sparse-lienard-limit-cycles-public/tree/604f283a7bb5ab75711f6515ce12a416950fe45e/formalization"
+    relationship: builds-on
+    note: "Verbatim rational interval evaluator for polynomial certificates."
+status:
+  scope: >-
+    Theorem 1.1 in full. Six additional comparisons check the root, attainment
+    and nontriviality of the integer bounds, and the return-to-cycle implication.
+    The scope excludes separate verification of every subsidiary estimate,
+    illustration, numerical script and historical comparison in the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Waterdrop.main_theorem"
+      file: "Waterdrop/MainTheorem.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI agents worked on the prior Lean development. This revision uses Codex
+        for source comparison, module adaptation, dependency packaging, an independent
+        statement, metadata and local verification. Lean tactics and kernel reduction
+        check the mathematical arguments and the rational certificates.
+      prompting_notes: >-
+        Preserve Theorem 1.1 and the existing Lean proofs. Expose the complete
+        statement independently and audit the pinned proof without new assumptions.
+  notes: >-
+    The manuscript credits OpenAI 6.2 Astra via Codex for assistance with
+    constructions, proofs, algebra checks and writing. The exact historical
+    model mix for the Lean files is not established. Haibo Lu is the human
+    author and maintainer. No AI system is credited as an author.
+fidelity:
+  divergences: >-
+    No added hypothesis or known loss in Theorem 1.1. Natural degrees from 12
+    encode the stated integers. The formalization fixes a graph lens, takes
+    Hausdorff limits and uses a common error bound for both classes. It uses
+    uniform C¹ convergence for the existence of a common positive interval.
+    It makes no separate claim about an explicit linear remainder rate for
+    the return displacement. The Python checks are outside the proof.
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    Automated comparison of both editions against the published Lean development,
+    review of the definitions, quantifiers and proof dependencies, and local
+    mechanical checks. The manuscript assigns responsibility to its author.
+    No independent human review of this packaging, peer review or Palomar
+    acceptance is claimed. Priority is unassessed.
+alignment:
+  main: "Waterdrop.main_theorem proves MainStatement, including both realizations and UniformQuarticGrowth."
+  cycles: "Waterdrop.HyperbolicReturn.limitCycle gives an isolated periodic orbit with nonzero divergence integral."
+  counts: "Waterdrop.Allocation.guarantee_isGreatest and two_le_guarantee certify the maximum and at least two labels for each allowed degree and region."
+  root: "Waterdrop.Allocation.cubic_isolation, zStar_interval and cubic_unique identify the unique root in (1/6,1/5) used to evaluate the quartic."
+  map: "CROSSWALK.md"

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Waterdrop.main_theorem",
+    "Waterdrop.HyperbolicReturn.limitCycle",
+    "Waterdrop.Allocation.guarantee_isGreatest",
+    "Waterdrop.Allocation.two_le_guarantee",
+    "Waterdrop.Allocation.cubic_isolation",
+    "Waterdrop.Allocation.zStar_interval",
+    "Waterdrop.Allocation.cubic_unique"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

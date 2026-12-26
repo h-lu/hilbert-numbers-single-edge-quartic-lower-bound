@@ -1,0 +1,37 @@
+name = "waterdrop"
+version = "0.1.0"
+defaultTargets = ["Waterdrop"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+
+[[lean_lib]]
+name = "OdeTools"
+srcDir = "vendor/hilbert16"
+roots = ["Analysis.Calculus", "Hilbert16", "Paper.Analysis", "Paper.Geometry"]
+
+[[lean_lib]]
+name = "QuarticTools"
+srcDir = "vendor/quartic"
+roots = ["PlanarDynamics", "QuarticHilbert", "Probe.AngularLift", "SmoothFirstReturn"]
+
+[[lean_lib]]
+name = "SparseInterval"
+srcDir = "vendor/sparse"
+roots = ["SparseLienard.Interval"]
+
+[[lean_lib]]
+name = "Waterdrop"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,124 @@
+diff --git a/lean/Paper/Analysis/FiniteLocalFlowChain.lean b/lean/Paper/Analysis/FiniteLocalFlowChain.lean
+index 255bd4a..54bb212 100644
+--- a/lean/Paper/Analysis/FiniteLocalFlowChain.lean
++++ b/lean/Paper/Analysis/FiniteLocalFlowChain.lean
+@@ -269,7 +269,7 @@ theorem finiteLocalFlowChain
+   have hPsmooth (i) : ContDiffOn ℝ k (fun p : ℝ × E ↦ P i p.1 p.2) (T i ×ˢ W) :=
+     (hlocal i).2.2.2.1.comp
+       ((contDiffOn_fst.sub contDiffOn_const).prodMk
+-        ((hF i).1.comp contDiffOn_snd (fun _ hx ↦ hx.2)))
++        ((hF i).1.comp contDiffOn_snd (fun z (hx : z ∈ T i ×ˢ W) ↦ hx.2)))
+       (fun _ hx ↦ ⟨hshift i hx.1, (hF i).2.1 hx.2⟩)
+   have hPrange (i) (t) (ht : t ∈ T i) (x) (hx : x ∈ W) : P i t x ∈ Ω :=
+     (hlocal i).2.2.2.2.2.1 _ (hshift i ht) _ ((hF i).2.1 hx)
+diff --git a/lean/Paper/Analysis/ProlongedFlowRegularity.lean b/lean/Paper/Analysis/ProlongedFlowRegularity.lean
+index e293c42..b0b7add 100644
+--- a/lean/Paper/Analysis/ProlongedFlowRegularity.lean
++++ b/lean/Paper/Analysis/ProlongedFlowRegularity.lean
+@@ -166,8 +166,8 @@ theorem prolongedFlowRegularity
+   have hDX : ContDiffOn ℝ ∞ (fderiv ℝ X) Ω :=
+     hX.fderiv_of_isOpen hΩ (by simp)
+   have hG : ContDiffOn ℝ ∞ G O :=
+-    (hX.comp contDiffOn_fst (fun _ hp ↦ hp.1)).prodMk
+-      ((hDX.comp contDiffOn_fst (fun _ hp ↦ hp.1)).clm_comp contDiffOn_snd)
++    (hX.comp contDiffOn_fst (fun p (hp : p ∈ O) ↦ hp.1)).prodMk
++      ((hDX.comp contDiffOn_fst (fun p (hp : p ∈ O) ↦ hp.1)).clm_comp contDiffOn_snd)
+   obtain ⟨_, _, hvar, _⟩ :=
+     c1FlowVariationalIdentity Ω X hΩ (hX.of_le (by simp)) h U Φ hh hU hΦ
+       hinit hrange hode
+diff --git a/lean/Paper/Analysis/SmoothFlightReconstruction.lean b/lean/Paper/Analysis/SmoothFlightReconstruction.lean
+index 34aa38e..5451b7c 100644
+--- a/lean/Paper/Analysis/SmoothFlightReconstruction.lean
++++ b/lean/Paper/Analysis/SmoothFlightReconstruction.lean
+@@ -68,7 +68,7 @@ theorem smoothFlightReconstruction
+     har, hVU, isOpen_Ioo.prod isOpen_Ioo, ?_, ?_, ?_, ?_⟩
+   · exact fun x hx t ht ↦ ⟨hflight x hx ht, hx⟩
+   · apply hΦ.comp
+-      (((hd.mono hVU).comp contDiffOn_snd (fun _ hz ↦ hz.2)).prodMk contDiffOn_fst)
++      (((hd.mono hVU).comp contDiffOn_snd (fun z (hz : z ∈ J ×ˢ V) ↦ hz.2)).prodMk contDiffOn_fst)
+     exact fun z hz ↦ ⟨hxW z.2 hz.2, hz.1⟩
+   · exact fun z hz ↦ hΦode (d z.2) (hxW z.2 hz.2) z.1 hz.1
+   · intro x hx t ht
+diff --git a/lean/Paper/Analysis/SmoothFlowBootstrap.lean b/lean/Paper/Analysis/SmoothFlowBootstrap.lean
+index 2b7a95e..8aa64ce 100644
+--- a/lean/Paper/Analysis/SmoothFlowBootstrap.lean
++++ b/lean/Paper/Analysis/SmoothFlowBootstrap.lean
+@@ -168,8 +168,8 @@ theorem smoothFlowBootstrap
+       have hDY : ContDiffOn ℝ ∞ (fderiv ℝ Y) O :=
+         hY.fderiv_of_isOpen hO (by simp)
+       have hG : ContDiffOn ℝ ∞ G O' :=
+-        (hY.comp contDiffOn_fst (fun _ hp ↦ hp.1)).prodMk
+-          ((hDY.comp contDiffOn_fst (fun _ hp ↦ hp.1)).clm_comp contDiffOn_snd)
++        (hY.comp contDiffOn_fst (fun p (hp : p ∈ O') ↦ hp.1)).prodMk
++          ((hDY.comp contDiffOn_fst (fun p (hp : p ∈ O') ↦ hp.1)).clm_comp contDiffOn_snd)
+       have hlift := prolongedFlowRegularity O Y hO hY r V ψ hr hV hψ hinit hrange hode
+         (n + 1) (Nat.succ_le_succ (Nat.zero_le n)) (by
+           dsimp only
+diff --git a/lean/Paper/Analysis/SmoothNonautonomousFlow.lean b/lean/Paper/Analysis/SmoothNonautonomousFlow.lean
+index 1dacb78..5bc3766 100644
+--- a/lean/Paper/Analysis/SmoothNonautonomousFlow.lean
++++ b/lean/Paper/Analysis/SmoothNonautonomousFlow.lean
+@@ -166,7 +166,7 @@ theorem smoothNonautonomousFlow
+     have hsub : ContDiff ℝ ∞ (fun z : (Q × ℝ × E) × ℝ ↦
+         (z.2 - z.1.2.1 + t₀, z.1)) :=
+       ((contDiff_snd.sub contDiff_fst.snd.fst).add contDiff_const).prodMk contDiff_fst
+-    exact (hΞ.comp hsub.contDiffOn (fun z hz ↦ ⟨hshift z.1 hz.1 z.2 hz.2,
++    exact (hΞ.comp hsub.contDiffOn (fun z (hz : z ∈ W ×ˢ J) ↦ ⟨hshift z.1 hz.1 z.2 hz.2,
+       hz.1.1.1⟩)).snd.snd
+   have hΦinit (d) (hd : d ∈ W) : Φ d d.2.1 = d.2.2 := by
+     simp [Φ, hinit d hd.1.1]
+@@ -195,8 +195,10 @@ theorem smoothNonautonomousFlow
+     let L := I ∩ J
+     have hsL : d.2.1 ∈ L := ⟨hs, hd.2⟩
+     have hΦcont : ContinuousOn (Φ d) J := by
+-      exact hΦ.continuousOn.comp (continuous_const.prodMk continuous_id).continuousOn
+-        (fun u hu ↦ ⟨hd, hu⟩)
++      have inc : Continuous (fun u : ℝ ↦ (d, u)) := continuous_const.prodMk continuous_id
++      have maps : MapsTo (fun u : ℝ ↦ (d, u)) J (W ×ˢ J) := fun _ hu ↦ ⟨hd, hu⟩
++      exact ContinuousOn.comp (g := fun z : (Q × ℝ × E) × ℝ ↦ Φ z.1 z.2)
++        (f := fun u : ℝ ↦ (d, u)) hΦ.continuousOn inc.continuousOn maps
+     have heq := continuousEndpointUniqueness Ω G hΩ hG₁ L
+       (hI.inter ordConnected_Ioo) d.2.1 hsL
+       (fun u ↦ (d.1, u, y u)) (fun u ↦ (d.1, u, Φ d u))
+diff --git a/lean/Paper/Analysis/SmoothSolutionVariations.lean b/lean/Paper/Analysis/SmoothSolutionVariations.lean
+index 0439b93..89578d0 100644
+--- a/lean/Paper/Analysis/SmoothSolutionVariations.lean
++++ b/lean/Paper/Analysis/SmoothSolutionVariations.lean
+@@ -146,7 +146,7 @@ theorem smoothSolutionVariations
+       (V ×ˢ J) := by
+     apply hΦ.comp
+       ((contDiffOn_fst.fst.prodMk (contDiffOn_fst.snd.prodMk
+-        (hi.comp contDiffOn_fst (fun z hz ↦ hz.1)))).prodMk contDiffOn_snd)
++        (hi.comp contDiffOn_fst (fun z (hz : z ∈ V ×ˢ J) ↦ hz.1)))).prodMk contDiffOn_snd)
+     intro z hz
+     exact ⟨hVW _ hz.1, hz.2⟩
+   refine ⟨hψ, ?_⟩
+@@ -295,7 +295,7 @@ theorem smoothSolutionVariations
+       have hO : IsOpen O := hJ.prod isOpen_univ
+       have hX : ContDiffOn ℝ 1 X O :=
+         contDiffOn_const.prodMk
+-          ((hcoef.comp contDiffOn_fst (fun z hz ↦ hz.1)).clm_apply contDiffOn_snd)
++          ((hcoef.comp contDiffOn_fst (fun z (hz : z ∈ O) ↦ hz.1)).clm_apply contDiffOn_snd)
+       have hu : ContinuousOn (fun t ↦ (t, Y t)) J :=
+         continuousOn_id.prodMk (fun t ht ↦ (hYode t ht).continuousAt.continuousWithinAt)
+       have hv : ContinuousOn (fun t ↦ (t, K t v₀)) J :=
+diff --git a/lean/lakefile.lean b/lean/lakefile.lean
+index 4d8e36c..80c9fc6 100644
+--- a/lean/lakefile.lean
++++ b/lean/lakefile.lean
+@@ -3,7 +3,7 @@ open Lake DSL
+ package hilbert16 where
+   leanOptions := #[⟨`autoImplicit, false⟩]
+ require mathlib from git
+-  "https://github.com/leanprover-community/mathlib4" @ "d13f23b723b8a846827a245b89c10fc7d3f11612"
++  "https://github.com/leanprover-community/mathlib4.git" @ "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+ @[default_target]
+ lean_lib Hilbert16 where
+   roots := #[`Hilbert16, `Paper, `Algebra, `Analysis, `Geometry, `Topology, `TargetsCheck]
+diff --git a/lean/lean-toolchain b/lean/lean-toolchain
+index ba8ebf2..00f8483 100644
+--- a/lean/lean-toolchain
++++ b/lean/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.34.1
++leanprover/lean4:v4.36.0

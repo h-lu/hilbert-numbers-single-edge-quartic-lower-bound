@@ -1,0 +1,2 @@
+# License scope
+Original Lean code, original necessary build configuration, metadata and commentary in this proof-only branch are Apache-2.0 with the maintainer’s authorization. Third-party code retains original notices and terms; see vendor/PROVENANCE.md. The unchanged 22-page paper is licensed CC BY 4.0 (https://doi.org/10.5281/zenodo.24818843). Historic non-Lean scripts, logs and the separate replay CLI helper are excluded.
