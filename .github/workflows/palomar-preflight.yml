@@ -1,0 +1,17 @@
+name: Palomar full mechanical preflight
+on:
+  push:
+    branches: [palomar-single-edge-preflight]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: h-lu/hilbert-numbers-single-edge-quartic-lower-bound
+      commit: 2691c9c2b46c99a1fa7dfb681c1c9a19af915f35
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: edge20261226
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
